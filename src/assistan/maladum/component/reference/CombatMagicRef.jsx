@@ -1,5 +1,5 @@
 import { PanelCard, SectionHeader } from "./refUi";
-import MarkdownRef from "./MarkdownRef";
+import MarkdownRef, { renderInline } from "./MarkdownRef";
 import { getQuickSection } from "./refData";
 
 export default function CombatMagicRef() {
@@ -36,9 +36,9 @@ export default function CombatMagicRef() {
                             <tbody>
                                 {magicTable.map((r, i) => (
                                     <tr key={i} className="border-b border-white/5 hover:bg-white/[0.02]">
-                                        <td className="py-2 px-3 align-top font-semibold text-white whitespace-nowrap text-[13px]">{r.result}</td>
-                                        <td className="py-2 px-3 align-top font-mono text-slate-300 text-[13px]">{r.mod}</td>
-                                        <td className="py-2 px-3 align-top text-slate-200 leading-relaxed text-[13px]">{r.effect}</td>
+                                        <td className="py-2 px-3 align-top font-semibold text-white text-[13px]">{renderInline(r.result)}</td>
+                                        <td className="py-2 px-3 align-top font-mono text-slate-300 text-[13px]">{renderInline(r.mod)}</td>
+                                        <td className="py-2 px-3 align-top text-slate-200 leading-relaxed text-[13px]">{renderInline(r.effect)}</td>
                                     </tr>
                                 ))}
                             </tbody>
@@ -65,7 +65,7 @@ export default function CombatMagicRef() {
                                         {w.name_ko}
                                         {w.name_en && <span className="ml-1 text-[10px] font-mono text-slate-500">({w.name_en})</span>}
                                     </td>
-                                    <td className="py-2 px-3 align-top text-slate-200 leading-relaxed text-[13px]">{w.effect}</td>
+                                    <td className="py-2 px-3 align-top text-slate-200 leading-relaxed text-[13px]">{renderInline(w.effect)}</td>
                                 </tr>
                             ))}
                         </tbody>
