@@ -32,7 +32,7 @@ export default function RoundActionsRef() {
                             <li key={a.name_en}>
                                 <b className="text-white">{a.name_ko}</b>
                                 {a.name_en && <span className="ml-1 text-[11px] font-mono text-slate-500">({a.name_en})</span>}
-                                <span className="text-slate-300">: {a.rule}</span>
+                                <span className="text-slate-300 whitespace-pre-line">: {a.rule}</span>
                             </li>
                         ))}
                     </ul>
@@ -45,7 +45,7 @@ export default function RoundActionsRef() {
                             <li key={a.name_en}>
                                 <b className="text-white">{a.name_ko}</b>
                                 {a.name_en && <span className="ml-1 text-[11px] font-mono text-slate-500">({a.name_en})</span>}
-                                <span className="text-slate-300">: {a.rule}</span>
+                                <span className="text-slate-300 whitespace-pre-line">: {a.rule}</span>
                             </li>
                         ))}
                     </ul>
