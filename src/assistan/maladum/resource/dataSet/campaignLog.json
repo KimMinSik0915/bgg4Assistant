@@ -1,0 +1,187 @@
+{
+  "version": "v1.0",
+  "source": "doc/rulebook/maladum_campaign_log_v1.md",
+  "delayTrack": {
+    "total": 12,
+    "redSlots": [
+      4,
+      7,
+      10,
+      12
+    ],
+    "rule": "이 수치만큼 시작 공포(Dread)를 증가시킵니다. 채워진 빨간 칸 1개마다 마법 주사위(Magic Die)를 굴려, 공포 트래커 맨 아래에서부터 나온 눈만큼 빈 칸을 세어 올라간 자리에 초록색 페그 1개를 꽂습니다. 게임 도중 공포가 상승하여 초록색 페그가 교체될 때마다 즉시 추가 이벤트 카드(Event Card) 1장을 뽑아 해결합니다."
+  },
+  "achievements": [
+    {
+      "id": "relicsretrieved",
+      "ko": "유물 회수",
+      "en": "Relics Retrieved",
+      "type": "number"
+    },
+    {
+      "id": "occultparaphernalia",
+      "ko": "비전 연구물",
+      "en": "Occult Paraphernalia",
+      "type": "check"
+    },
+    {
+      "id": "favourowed",
+      "ko": "은혜를 입음",
+      "en": "Favour Owed",
+      "type": "check"
+    },
+    {
+      "id": "skeletaltrails",
+      "ko": "해골의 흔적",
+      "en": "Skeletal Trails",
+      "type": "check"
+    },
+    {
+      "id": "entrypointsmapped",
+      "ko": "지도에 표시된 등장 지점",
+      "en": "Entry Points Mapped",
+      "type": "slots",
+      "slots": 6
+    },
+    {
+      "id": "gravepointssearched",
+      "ko": "수색한 무덤 지점",
+      "en": "Grave Points Searched",
+      "type": "number"
+    },
+    {
+      "id": "escapedinvaders",
+      "ko": "탈출한 침략자",
+      "en": "Escaped Invaders",
+      "type": "number"
+    },
+    {
+      "id": "corpsesexamined",
+      "ko": "조사한 시신",
+      "en": "Corpses Examined",
+      "type": "number"
+    },
+    {
+      "id": "unwillingapprentice",
+      "ko": "억지로 끌려온 견습생",
+      "en": "Unwilling Apprentice",
+      "type": "check"
+    },
+    {
+      "id": "trolldefeated",
+      "ko": "트롤 격퇴",
+      "en": "Troll Defeated",
+      "type": "check"
+    },
+    {
+      "id": "sanctifiedrooms",
+      "ko": "성별된 방",
+      "en": "Sanctified Rooms",
+      "type": "number"
+    },
+    {
+      "id": "thinningthehorde",
+      "ko": "무리 솎아내기",
+      "en": "Thinning the Horde",
+      "type": "number"
+    },
+    {
+      "id": "apprentice",
+      "ko": "견습생",
+      "en": "Apprentice",
+      "type": "apprentice"
+    }
+  ],
+  "malagauntDefeats": {
+    "total": 6,
+    "rule": "말라건트(Malagaunt)가 게임에 등장할 때마다, 이곳에 표시된 칸 1개당 이벤트 덱에서 [이벤트 카드] 1장을 게임에서 제거한 뒤 덱을 다시 섞습니다."
+  },
+  "rewards": [
+    {
+      "id": "ongoingresearch",
+      "ko": "지속적인 연구",
+      "en": "Ongoing Research",
+      "type": "check",
+      "desc": "매 시장 단계(Market Phase)마다, 아래 '사령 지식 보상' 중 아직 표시되지 않은 첫 번째 항목을 표시합니다(남은 항목이 있는 경우)."
+    },
+    {
+      "id": "dungeoneerswisdom",
+      "ko": "던전 탐험가의 지혜",
+      "en": "Dungeoneer's Wisdom",
+      "type": "number",
+      "desc": "이 합계 수치를 1 감소시켜 함정(Trap) 토큰 1개 또는 [함정 카드] 1장을 아무 효과 없이 버릴 수 있습니다."
+    },
+    {
+      "id": "soulshield",
+      "ko": "영혼 방패",
+      "en": "Soulshield",
+      "type": "check",
+      "desc": "\"X\" 표시가 된 아이템이 파손되지 않고 플레이 중인 동안, 모험가들은 해당되는 [해골/죽음 아이콘] 카드 효과에 저항할 때 무료 마법(Magic) 페그 1개를 얻습니다. 해당 아이템은 평소대로 사용할 수 있으며, 소지자는 공포 유발(Terrifying) [시야/공포 아이콘] 특성을 얻습니다. 레버넌트(Revenant)는 이 효과에 면역이 아닙니다."
+    },
+    {
+      "id": "offerofaid",
+      "ko": "원조 제안",
+      "en": "Offer of Aid",
+      "type": "check",
+      "desc": "명성(Renown) 1을 소모해 '사경을 헤맴(Left for Dead — 생환 판정)' 주사위 굴림을 재굴림할 수 있습니다. 또한 구조 임무(Rescue Mission) 전에 주민(Denizen) 보드 3장을 무작위로 뽑을 수 있으며, 그중 1명의 설득(Persuade) 수치만큼 명성을 소모해(최소 1) 해당 구조 임무 동안만 파티에 합류시킬 수 있습니다."
+    },
+    {
+      "id": "guildcontacts",
+      "ko": "길드 인맥",
+      "en": "Guild Contacts",
+      "type": "check",
+      "desc": "매 게임 종료 후 무작위로 직업 보드(Class Board) 2장을 뽑습니다. 이 보드들에 적힌 모든 '캠페인 단계 기술(Campaign Phase Skills)'을 기술(Skill) 페그 대신 명성(Renown)을 소모하여 원하는 레벨로 사용할 수 있습니다."
+    }
+  ],
+  "necroticKnowledge": [
+    {
+      "id": "tacticalinsight",
+      "ko": "전술적 통찰",
+      "en": "Tactical Insight",
+      "slots": 2,
+      "desc": "표시된 칸 1개당 이벤트 덱에 [랭크/베테랑 카드] 1장을 추가합니다."
+    },
+    {
+      "id": "graverobbery",
+      "ko": "도굴",
+      "en": "Graverobbery",
+      "slots": 1,
+      "desc": "무덤 지점(Grave Point) 위에 서 있지 않고 접촉(Contact)한 상태에서 일반 수색(General Search)을 수행할 때, 토큰 1개를 추가로 뽑은 뒤 둘 중 1개를 선택해 버립니다(함정 토큰은 버릴 수 없습니다)."
+    },
+    {
+      "id": "poisonresistance",
+      "ko": "독 저항",
+      "en": "Poison Resistance",
+      "slots": 1,
+      "desc": "모험가는 중독(Poisoned) 판정 굴림 직후 반응(Reaction)으로 기술(Skill) 페그 1개를 소모해 그 효과를 무시할 수 있습니다."
+    },
+    {
+      "id": "targetweakness",
+      "ko": "약점 포착",
+      "en": "Target Weakness",
+      "slots": 2,
+      "desc": "모험가는 표시된 칸 수 이하의 랭크(Rank)를 가진 레버넌트를 대상으로 한 공격 굴림 직후 반응(Reaction)으로 기술(Skill) 페그 1개를 소모해 피해(Damage) 1을 입힐 수 있습니다."
+    },
+    {
+      "id": "telltalesigns",
+      "ko": "결정적 징후",
+      "en": "Telltale Signs",
+      "slots": 2,
+      "desc": "모험가는 자신의 랭크 이하 레벨까지 추적(Tracking) 기술을 사용할 수 있습니다."
+    },
+    {
+      "id": "combatexperience",
+      "ko": "전투 경험",
+      "en": "Combat Experience",
+      "slots": 1,
+      "desc": "모험가는 레버넌트를 공격할 때 매 굴림마다 빈 면(Blank) 주사위 1개를 재굴림할 수 있습니다."
+    },
+    {
+      "id": "hallowingritual",
+      "ko": "축성 의식",
+      "en": "Hallowing Ritual",
+      "slots": 1,
+      "desc": "모험가는 기본 행동 1회를 사용하여 마법(Magic) 페그 1개를 소모해 자신이 서 있는 칸의 무덤 지점을 비활성화할 수 있습니다. 해당 무덤 지점 위에 알림 카운터(Reminder Counter)를 놓아 표시합니다."
+    }
+  ]
+}
