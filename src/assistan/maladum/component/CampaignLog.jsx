@@ -5,6 +5,8 @@ import {
 } from "lucide-react";
 import { CHARACTERS, CLASSES, SCENARIOS, CAMPAIGNS } from "../resource/dataSet/campaignData";
 import { SCENARIO_DETAILS } from "../resource/dataSet/scenarioDetails";
+import { createInitialCampaignLog } from "../resource/dataSet/campaignLogSchema";
+import CampaignLogTracker from "./CampaignLogTracker";
 
 const STORAGE_KEY = "maladum-campaign-log-v1";
 
@@ -31,15 +33,17 @@ export default function CampaignLog() {
     const [budget, setBudget] = useState(() => stored?.budget ?? DEFAULT_CAMPAIGN_BUDGET);
     const [party, setParty] = useState(() => stored?.party || []);                // [{ charId, classId, items: [{itemId, count}] }]
     const [scenario, setScenario] = useState(() => stored?.scenario || null);
+    const [campaignLog, setCampaignLog] = useState(() => stored?.campaignLog || createInitialCampaignLog());
 
     useEffect(() => {
-        saveStored({ step, mode, playerCount, budget, party, scenario });
-    }, [step, mode, playerCount, budget, party, scenario]);
+        saveStored({ step, mode, playerCount, budget, party, scenario, campaignLog });
+    }, [step, mode, playerCount, budget, party, scenario, campaignLog]);
 
     const resetAll = () => {
         if (!window.confirm("모든 캠페인 로그를 초기화합니다. 계속할까요?")) return;
         setStep("mode"); setMode(null); setPlayerCount(1);
         setBudget(DEFAULT_CAMPAIGN_BUDGET); setParty([]); setScenario(null);
+        setCampaignLog(createInitialCampaignLog());
     };
 
     // ---- 비용 계산 ----
@@ -92,7 +96,7 @@ export default function CampaignLog() {
             {step === "mode"     && <StepMode mode={mode} setMode={setMode} playerCount={playerCount} setPlayerCount={setPlayerCount} />}
             {step === "party"    && <StepParty mode={mode} playerCount={playerCount} budget={budget} setBudget={setBudget} party={party} setParty={setParty} spent={spent} remaining={remaining} />}
             {step === "scenario" && <StepScenario scenario={scenario} setScenario={setScenario} />}
-            {step === "main"     && <StepMain mode={mode} party={party} budget={budget} spent={spent} remaining={remaining} scenario={scenario} setScenario={setScenario} />}
+            {step === "main"     && <StepMain mode={mode} party={party} budget={budget} spent={spent} remaining={remaining} scenario={scenario} setScenario={setScenario} campaignLog={campaignLog} setCampaignLog={setCampaignLog} />}
 
             {/* 하단 네비게이션 */}
             <div className="flex items-center justify-between gap-2 mt-2">
@@ -588,7 +592,7 @@ function FilterChip({ active, onClick, children }) {
 }
 
 // ---------- Step 4: 메인 (시나리오 뷰어) ----------
-function StepMain({ mode, party, budget, spent, remaining, scenario, setScenario }) {
+function StepMain({ mode, party, budget, spent, remaining, scenario, setScenario, campaignLog, setCampaignLog }) {
     const [outcome, setOutcome] = useState(null); // "success" | "failure" | null
     const sc = SCENARIOS.find(s => s.id === scenario);
     const camp = CAMPAIGNS.find(c => c.id === sc?.campaign);
@@ -647,6 +651,11 @@ function StepMain({ mode, party, budget, spent, remaining, scenario, setScenario
                         처음으로 (영광과 동전)
                     </button>
                 </div>
+            )}
+
+            {/* 캠페인 일지 (캠페인 모드 전용) */}
+            {mode === "campaign" && (
+                <CampaignLogTracker state={campaignLog} setState={setCampaignLog} />
             )}
 
             {/* 파티 명단 */}
