@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { PanelCard, SectionHeader } from "./refUi";
+import { renderInline } from "./MarkdownRef";
 import { getQuickSection } from "./refData";
 import LocalSearchBar from "./LocalSearchBar";
 
@@ -43,10 +44,10 @@ export default function StatusEffectsRef() {
                                                 <div className="text-[10px] font-mono text-slate-500">{s.en}</div>
                                             </td>
                                             <td className="py-2.5 px-3 align-top text-slate-200 leading-relaxed">
-                                                {s.effect}
+                                                {renderInline(s.effect)}
                                             </td>
                                             <td className="py-2.5 px-3 align-top text-slate-300 leading-relaxed">
-                                                {s.clear}
+                                                {renderInline(s.clear)}
                                             </td>
                                         </tr>
                                     ))}
@@ -62,11 +63,11 @@ export default function StatusEffectsRef() {
                                         <span className="text-[10px] font-mono text-slate-500">{s.en}</span>
                                     </div>
                                     <div className="text-[12px] text-slate-200 leading-relaxed">
-                                        {s.effect}
+                                        {renderInline(s.effect)}
                                     </div>
                                     <div className="mt-1.5 text-[11px] text-slate-400 leading-relaxed">
                                         <span className="text-rose-300/70 font-semibold">해제 </span>
-                                        {s.clear}
+                                        {renderInline(s.clear)}
                                     </div>
                                 </div>
                             ))}

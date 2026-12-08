@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { PanelCard, SectionHeader, PhaseStep, Bullet } from "./refUi";
+import { renderInline } from "./MarkdownRef";
 import { getQuickSection } from "./refData";
 import LocalSearchBar from "./LocalSearchBar";
 
@@ -33,8 +34,8 @@ export default function NpcPostGameRef() {
                                     {i + 1}
                                 </span>
                                 <div className="min-w-0 flex-1">
-                                    <div className="text-sm font-semibold text-white">{row.priority}</div>
-                                    <div className="text-[12px] text-slate-300 leading-relaxed mt-0.5">{row.desc}</div>
+                                    <div className="text-sm font-semibold text-white">{renderInline(row.priority)}</div>
+                                    <div className="text-[12px] text-slate-300 leading-relaxed mt-0.5">{renderInline(row.desc)}</div>
                                 </div>
                             </li>
                         ))}
@@ -53,7 +54,7 @@ export default function NpcPostGameRef() {
                                 title={`${p.phase_ko} (${p.phase_en})`}
                                 accent={POSTGAME_ACCENTS[i % POSTGAME_ACCENTS.length]}
                             >
-                                <Bullet>{p.desc}</Bullet>
+                                <Bullet>{renderInline(p.desc)}</Bullet>
                             </PhaseStep>
                         ))}
                     </ol>

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { PanelCard, SectionHeader, Bullet, PhaseStep } from "./refUi";
+import { renderInline } from "./MarkdownRef";
 import { getQuickSection } from "./refData";
 import LocalSearchBar from "./LocalSearchBar";
 
@@ -31,7 +32,7 @@ export default function RoundActionsRef() {
                         {phases.map((p, i) => (
                             <PhaseStep key={p.phase_en} n={String(i + 1)} title={`${p.phase_ko} (${p.phase_en})`} accent={PHASE_ACCENTS[i % PHASE_ACCENTS.length]}>
                                 {p.bullets.map((b, j) => (
-                                    <Bullet key={j}>{b}</Bullet>
+                                    <Bullet key={j}>{renderInline(b)}</Bullet>
                                 ))}
                             </PhaseStep>
                         ))}
@@ -51,7 +52,7 @@ export default function RoundActionsRef() {
                                     <li key={a.name_en}>
                                         <b className="text-white">{a.name_ko}</b>
                                         {a.name_en && <span className="ml-1 text-[11px] font-mono text-slate-500">({a.name_en})</span>}
-                                        <span className="text-slate-300 whitespace-pre-line">: {a.rule}</span>
+                                        <span className="text-slate-300 whitespace-pre-line">: {renderInline(a.rule)}</span>
                                     </li>
                                 ))}
                             </ul>
@@ -66,7 +67,7 @@ export default function RoundActionsRef() {
                                     <li key={a.name_en}>
                                         <b className="text-white">{a.name_ko}</b>
                                         {a.name_en && <span className="ml-1 text-[11px] font-mono text-slate-500">({a.name_en})</span>}
-                                        <span className="text-slate-300 whitespace-pre-line">: {a.rule}</span>
+                                        <span className="text-slate-300 whitespace-pre-line">: {renderInline(a.rule)}</span>
                                     </li>
                                 ))}
                             </ul>
