@@ -1,7 +1,8 @@
 import quickRef from "../../resource/dataSet/quickRef.json";
 import rulebook from "../../resource/dataSet/rulebook.json";
+import faqData from "../../resource/dataSet/faq.json";
 
-export { quickRef, rulebook };
+export { quickRef, rulebook, faqData };
 
 // 빠른 참조 섹션 번호 → id 매핑
 export function getQuickSection(number) {
@@ -227,17 +228,19 @@ export function buildSearchIndex() {
         });
     }
 
-    // 8. FAQ
-    for (const q of rulebook.faq) {
-        out.push({
-            kind: "faq",
-            category: "FAQ·정오표",
-            subcategory: "FAQ",
-            title: q.topic,
-            text: q.text,
-            hay: q.searchText.toLowerCase(),
-            ref: { faqId: q.id },
-        });
+    // 8. FAQ — faq.json의 섹션별 Q/A
+    for (const sec of faqData.sections) {
+        for (const e of sec.entries) {
+            out.push({
+                kind: "faq",
+                category: "FAQ·정오표",
+                subcategory: sec.title,
+                title: e.question,
+                text: e.answer,
+                hay: `${e.question} ${e.answer}`.toLowerCase(),
+                ref: { faqSectionId: sec.id, faqEntryId: e.id },
+            });
+        }
     }
 
     return out;
