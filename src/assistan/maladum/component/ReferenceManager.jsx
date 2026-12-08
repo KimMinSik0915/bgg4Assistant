@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { BookMarked, ListOrdered, BookOpenText, Package, HelpCircle } from "lucide-react";
 
 import IconReference from "./reference/IconReference";
@@ -33,6 +33,7 @@ const CATEGORIES = [
         label: "빠른 참조",
         icon: ListOrdered,
         desc: "플레이 중 즉시 참조하는 요약 치트시트",
+        layout: "tabs",
         sections: [
             { id: "round",  title: "라운드·행동", Component: RoundActionsRef },
             { id: "combat", title: "전투·마법",   Component: CombatMagicRef },
@@ -77,8 +78,16 @@ const CATEGORIES = [
 export default function ReferenceManager() {
     const [tab, setTab] = useState("intro");
     const [query, setQuery] = useState("");
+    const [subTab, setSubTab] = useState({});  // { [categoryId]: sectionId }
     const active = CATEGORIES.find(c => c.id === tab) || CATEGORIES[0];
     const hasQuery = (query || "").trim().length > 0;
+    const activeSubId = subTab[active.id] || active.sections[0]?.id;
+
+    useEffect(() => {
+        if (active.layout === "tabs" && !subTab[active.id]) {
+            setSubTab(s => ({ ...s, [active.id]: active.sections[0].id }));
+        }
+    }, [active, subTab]);
 
     const scrollTo = (id) => {
         const el = document.getElementById(`sec-${id}`);
@@ -111,10 +120,24 @@ export default function ReferenceManager() {
                         </div>
                     </div>
 
-                    {/* 카테고리 설명 + 섹션 바로가기 */}
+                    {/* 카테고리 설명 + (바로가기 or 서브탭) */}
                     <div className="flex flex-col gap-2">
                         <div className="text-[11px] text-slate-500 px-1">{active.desc}</div>
-                        {active.sections.length > 1 && (
+                        {active.sections.length > 1 && active.layout === "tabs" && (
+                            <div className="flex flex-wrap gap-1 rounded-xl bg-white/[0.03] p-1 ring-1 ring-white/10">
+                                {active.sections.map(s => {
+                                    const on = s.id === activeSubId;
+                                    return (
+                                        <button key={s.id} type="button"
+                                            onClick={() => setSubTab(st => ({ ...st, [active.id]: s.id }))}
+                                            className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${on ? "bg-gradient-to-r from-rose-500/70 to-fuchsia-500/70 text-white shadow" : "text-slate-300 hover:bg-white/5"}`}>
+                                            {s.title}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        )}
+                        {active.sections.length > 1 && active.layout !== "tabs" && (
                             <div className="flex flex-wrap gap-1.5 rounded-xl border border-white/10 bg-white/[0.02] p-2">
                                 <span className="text-[10px] uppercase tracking-widest text-rose-300/60 self-center px-1.5">바로가기</span>
                                 {active.sections.map(s => (
@@ -128,21 +151,33 @@ export default function ReferenceManager() {
                         )}
                     </div>
 
-                    {/* 섹션들 세로 나열 */}
-                    <div className="flex flex-col gap-10 [overflow-anchor:none]">
-                        {active.sections.map((s, i) => (
-                            <section key={s.id} id={`sec-${s.id}`} className="scroll-mt-28 [overflow-anchor:none]">
-                                {active.sections.length > 1 && (
-                                    <div className="mb-3 flex items-center gap-3">
-                                        <h2 className="text-xl font-bold text-white">{s.title}</h2>
-                                        <div className="flex-1 h-px bg-gradient-to-r from-rose-400/40 to-transparent" />
-                                        <span className="text-[10px] font-mono text-slate-500">{i + 1} / {active.sections.length}</span>
-                                    </div>
-                                )}
-                                <s.Component />
-                            </section>
-                        ))}
-                    </div>
+                    {/* 섹션 영역: tabs 레이아웃은 선택된 1개만, 기본은 세로 나열 */}
+                    {active.layout === "tabs" ? (
+                        <div>
+                            {active.sections
+                                .filter(s => s.id === activeSubId)
+                                .map(s => (
+                                    <section key={s.id} id={`sec-${s.id}`}>
+                                        <s.Component />
+                                    </section>
+                                ))}
+                        </div>
+                    ) : (
+                        <div className="flex flex-col gap-10 [overflow-anchor:none]">
+                            {active.sections.map((s, i) => (
+                                <section key={s.id} id={`sec-${s.id}`} className="scroll-mt-28 [overflow-anchor:none]">
+                                    {active.sections.length > 1 && (
+                                        <div className="mb-3 flex items-center gap-3">
+                                            <h2 className="text-xl font-bold text-white">{s.title}</h2>
+                                            <div className="flex-1 h-px bg-gradient-to-r from-rose-400/40 to-transparent" />
+                                            <span className="text-[10px] font-mono text-slate-500">{i + 1} / {active.sections.length}</span>
+                                        </div>
+                                    )}
+                                    <s.Component />
+                                </section>
+                            ))}
+                        </div>
+                    )}
 
                     <p className="text-[11px] text-slate-500 text-center leading-relaxed mt-4">
                         자료 출처: 룰북 한글화 작업본 <code className="text-slate-400">doc/rulebook/maladum_v1_3.md · maladum_quick_reference_v1_3.md</code>
