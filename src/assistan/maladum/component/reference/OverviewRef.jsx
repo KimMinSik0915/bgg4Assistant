@@ -5,5 +5,5 @@ export default function OverviewRef() {
     const s = getRuleSection("1.1");
     if (!s) return null;
     const md = `## ${s.number} ${s.title}\n\n${s.content}`;
-    return <MarkdownRef markdown={md} />;
+    return <MarkdownRef markdown={md} withSearch />;
 }

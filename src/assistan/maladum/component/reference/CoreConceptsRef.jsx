@@ -7,5 +7,5 @@ export default function CoreConceptsRef() {
         .filter(Boolean)
         .map(s => `## ${s.number} ${s.title}\n\n${s.content}`)
         .join("\n\n");
-    return <MarkdownRef markdown={parts} />;
+    return <MarkdownRef markdown={parts} withSearch />;
 }

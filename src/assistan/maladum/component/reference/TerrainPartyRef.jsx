@@ -7,5 +7,5 @@ export default function TerrainPartyRef() {
         .filter(Boolean)
         .map(s => `## ${s.number} ${s.title}\n\n${s.content}`)
         .join("\n\n");
-    return <MarkdownRef markdown={md} />;
+    return <MarkdownRef markdown={md} withSearch />;
 }

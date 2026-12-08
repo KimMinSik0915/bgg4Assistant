@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { Search } from "lucide-react";
 
 // 룰북 MD 전용의 경량 파서/렌더러.
 // 지원: # ## ### 제목, * - 불릿, N. 번호 리스트, | 테이블 |, ---, ** 굵게, * 기울임, ` 코드, > 인용
@@ -285,12 +286,46 @@ function renderTable(b, i) {
     );
 }
 
+// ---------- 블록 필터링 ----------
+// 쿼리에 매치되는 블록 + 그 바로 위의 heading 체인을 유지
+function filterBlocksByQuery(blocks, q) {
+    if (!q) return blocks;
+    const query = q.toLowerCase();
+    const matchesBlock = (b) => {
+        if (b.type === "p" || b.type === "quote" || b.type === "heading") return (b.text || "").toLowerCase().includes(query);
+        if (b.type === "list") return b.items.some(it => (it.text || "").toLowerCase().includes(query) || (it.sub || []).some(s => s.toLowerCase().includes(query)));
+        if (b.type === "table") return [...(b.header || []), ...(b.rows || []).flat()].some(c => (c || "").toLowerCase().includes(query));
+        return false;
+    };
+    // 매치된 블록을 포함하는 heading 섹션(그 heading과 다음 동일 또는 상위 heading 사이) 모두 유지
+    const keep = new Array(blocks.length).fill(false);
+    for (let i = 0; i < blocks.length; i++) {
+        if (matchesBlock(blocks[i])) {
+            keep[i] = true;
+            // 직전 heading 체인 유지
+            const seenLevels = [];
+            for (let j = i - 1; j >= 0; j--) {
+                if (blocks[j].type === "heading") {
+                    const lv = blocks[j].level;
+                    if (seenLevels.length === 0 || lv < seenLevels[0]) {
+                        seenLevels.unshift(lv);
+                        keep[j] = true;
+                    }
+                }
+            }
+        }
+    }
+    return blocks.filter((_, i) => keep[i]);
+}
+
 // ---------- 컴포넌트 ----------
 // path: /maladum/rulebook/*.md 를 fetch
 // markdown: 문자열을 직접 렌더 (inline: true 지정 시 래퍼 박스 없이 렌더)
-export default function MarkdownRef({ path, markdown, inline = false }) {
+// withSearch: 상단에 섹션 전용 검색바 노출 (블록 단위 필터링)
+export default function MarkdownRef({ path, markdown, inline = false, withSearch = false }) {
     const [text, setText] = useState(markdown !== undefined ? markdown : (path ? CACHE.get(path) || "" : ""));
     const [error, setError] = useState(null);
+    const [query, setQuery] = useState("");
 
     useEffect(() => {
         if (markdown !== undefined) {
@@ -304,6 +339,10 @@ export default function MarkdownRef({ path, markdown, inline = false }) {
             .catch(e => { if (!cancelled) setError(e.message); });
         return () => { cancelled = true; };
     }, [path, markdown]);
+
+    const allBlocks = useMemo(() => parseBlocks(text), [text]);
+    const q = query.trim();
+    const blocks = useMemo(() => withSearch ? filterBlocksByQuery(allBlocks, q) : allBlocks, [allBlocks, withSearch, q]);
 
     if (error) {
         return (
@@ -321,12 +360,33 @@ export default function MarkdownRef({ path, markdown, inline = false }) {
         );
     }
 
-    const blocks = parseBlocks(text);
+    const searchBar = withSearch ? (
+        <div className="mb-3 rounded-xl border border-white/10 bg-white/[0.03] p-2">
+            <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+                <input type="text" value={query} onChange={e => setQuery(e.target.value)}
+                    placeholder="이 섹션 안에서 검색..."
+                    className="w-full rounded-lg bg-black/30 pl-10 pr-3 py-1.5 text-sm text-white placeholder:text-slate-500 ring-1 ring-white/10 outline-none focus:ring-rose-400/40" />
+            </div>
+            {q && (
+                <div className="mt-1 px-1 text-[11px] text-slate-500">
+                    {blocks.filter(b => b.type !== "heading").length}개 블록 일치
+                </div>
+            )}
+        </div>
+    ) : null;
+
     if (inline) {
-        return <>{renderBlocks(blocks)}</>;
+        return (
+            <>
+                {searchBar}
+                {renderBlocks(blocks)}
+            </>
+        );
     }
     return (
         <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-6">
+            {searchBar}
             {renderBlocks(blocks)}
         </div>
     );
