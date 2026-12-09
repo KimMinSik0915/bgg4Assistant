@@ -247,17 +247,26 @@ export function buildSearchIndex() {
         });
     }
 
-    // 8.7. 클래스 — classBoards.json 섹션별
-    for (const sec of (classBoardsData.sections || [])) {
-        out.push({
-            kind: "class-board",
-            category: "클래스",
-            subcategory: "직업 보드",
-            title: `${sec.num}. ${sec.title}`,
-            text: sec.body,
-            hay: `${sec.title} ${sec.body}`.toLowerCase(),
-            ref: { classSection: sec.num },
-        });
+    // 8.7. 클래스 — classBoards.json: 각 직업의 각 스킬을 레코드 하나로
+    for (const cls of (classBoardsData.classes || [])) {
+        for (const sk of (cls.skills || [])) {
+            const levelText = Object.entries(sk.levels || {})
+                .sort(([a], [b]) => Number(a) - Number(b))
+                .map(([lv, body]) => `Lv${lv}: ${body}`)
+                .join("  ");
+            const extrasText = (sk.extras || [])
+                .map(e => `${e.name}: ${e.text}`).join("  ");
+            const text = [levelText, extrasText].filter(Boolean).join("  ");
+            out.push({
+                kind: "class-board",
+                category: "클래스",
+                subcategory: cls.name,
+                title: sk.name,
+                text,
+                hay: `${cls.name} ${sk.name} ${text}`.toLowerCase(),
+                ref: { classNum: cls.num, skillName: sk.name },
+            });
+        }
     }
 
     // 9. FAQ — faq.json의 섹션별 Q/A

@@ -1,17 +1,26 @@
 import { useMemo, useState } from "react";
-import { Search, Users, ChevronDown } from "lucide-react";
-import { parseBlocks, renderBlocks } from "./MarkdownRef";
+import { Search, Users, ChevronDown, Swords, Shield } from "lucide-react";
+import { parseBlocks, renderBlocks, renderInline } from "./MarkdownRef";
 import classBoardsData from "../../resource/dataSet/classBoards.json";
+
+function classHay(c) {
+    const parts = [c.name, c.flavor || ""];
+    for (const t of c.traits || []) parts.push(t.name, t.text);
+    for (const s of c.skills || []) {
+        parts.push(s.name);
+        for (const v of Object.values(s.levels || {})) parts.push(v);
+        for (const e of s.extras || []) parts.push(e.name, e.text);
+    }
+    return parts.join(" ").toLowerCase();
+}
 
 export default function ClassBoardsRef() {
     const [query, setQuery] = useState("");
     const q = query.trim().toLowerCase();
 
-    const filteredSections = useMemo(() => {
-        if (!q) return classBoardsData.sections;
-        return classBoardsData.sections.filter(sec =>
-            `${sec.title} ${sec.body}`.toLowerCase().includes(q)
-        );
+    const filtered = useMemo(() => {
+        if (!q) return classBoardsData.classes;
+        return classBoardsData.classes.filter(c => classHay(c).includes(q));
     }, [q]);
 
     return (
@@ -23,24 +32,24 @@ export default function ClassBoardsRef() {
                         type="text"
                         value={query}
                         onChange={e => setQuery(e.target.value)}
-                        placeholder="직업명 또는 기술명 검색..."
+                        placeholder="직업·기술 이름·효과 검색..."
                         className="w-full rounded-lg bg-black/30 pl-10 pr-3 py-2 text-sm text-white placeholder:text-slate-500 ring-1 ring-white/10 outline-none focus:ring-rose-400/40"
                     />
                 </div>
             </div>
 
             <div className="text-[11px] text-slate-500 px-1">
-                {filteredSections.length}개 직업 · 출처 <code className="text-slate-400">{classBoardsData.source}</code>
+                {filtered.length}개 직업 · 출처 <code className="text-slate-400">{classBoardsData.source}</code>
             </div>
 
-            {filteredSections.length === 0 ? (
+            {filtered.length === 0 ? (
                 <div className="rounded-xl border border-dashed border-white/10 bg-white/[0.02] px-4 py-8 text-center text-sm text-slate-400">
                     조건에 맞는 직업이 없습니다.
                 </div>
             ) : (
                 <div className="flex flex-col gap-3">
-                    {filteredSections.map(sec => (
-                        <ClassSection key={sec.id} section={sec} defaultOpen={!!q} />
+                    {filtered.map(c => (
+                        <ClassCard key={c.num} cls={c} defaultOpen={!!q} query={q} />
                     ))}
                 </div>
             )}
@@ -48,9 +57,8 @@ export default function ClassBoardsRef() {
     );
 }
 
-function ClassSection({ section, defaultOpen }) {
+function ClassCard({ cls, defaultOpen, query }) {
     const [open, setOpen] = useState(defaultOpen);
-    const blocks = useMemo(() => parseBlocks(section.body), [section.body]);
     return (
         <section className="rounded-2xl border border-white/10 bg-white/[0.02] overflow-hidden">
             <button type="button" onClick={() => setOpen(!open)}
@@ -58,15 +66,92 @@ function ClassSection({ section, defaultOpen }) {
                 <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-rose-500/20 text-rose-200 ring-1 ring-rose-400/30">
                     <Users className="w-3.5 h-3.5" />
                 </span>
-                <span className="text-[11px] text-rose-300/70 font-mono shrink-0">{String(section.num).padStart(2, "0")}</span>
-                <h3 className="text-sm font-bold text-white flex-1">{section.title}</h3>
+                <span className="text-[11px] text-rose-300/70 font-mono shrink-0">{String(cls.num).padStart(2, "0")}</span>
+                <h3 className="text-sm font-bold text-white flex-1">{cls.name}</h3>
+                <span className="text-[11px] text-slate-500 font-mono">{(cls.skills || []).length}</span>
                 <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${open ? "rotate-0" : "-rotate-90"}`} />
             </button>
             {open && (
-                <div className="px-4 pb-4 pt-2 border-t border-white/5 text-[13px] text-slate-200 leading-relaxed">
-                    {renderBlocks(blocks)}
+                <div className="px-4 pb-4 pt-2 border-t border-white/5 flex flex-col gap-3">
+                    {cls.flavor && (
+                        <blockquote className="text-[12px] text-slate-400 italic leading-relaxed border-l-2 border-rose-400/30 pl-3 py-1">
+                            {renderInline(cls.flavor.replace(/^[*>]\s*/, "").replace(/\*(.*)\*$/, "$1"))}
+                        </blockquote>
+                    )}
+                    {(cls.traits || []).length > 0 && (
+                        <div className="rounded-xl bg-amber-500/5 ring-1 ring-amber-400/20 px-3 py-2">
+                            <div className="text-[10px] uppercase tracking-widest text-amber-300/70 mb-1.5 flex items-center gap-1.5">
+                                <Shield className="w-3 h-3" /> 고유 특성
+                            </div>
+                            <ul className="flex flex-col gap-1 text-[12.5px] text-slate-200 leading-relaxed">
+                                {cls.traits.map((t, i) => (
+                                    <li key={i}>
+                                        <span className="font-semibold text-amber-200">{t.name}</span>
+                                        <span className="text-slate-300"> — {renderInline(t.text)}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
+                    <div className="flex flex-col gap-2">
+                        {(cls.skills || []).map((s, i) => (
+                            <SkillCard key={i} skill={s} defaultOpen={!!query} />
+                        ))}
+                    </div>
                 </div>
             )}
         </section>
+    );
+}
+
+function SkillCard({ skill, defaultOpen }) {
+    const [open, setOpen] = useState(defaultOpen);
+    const levelKeys = Object.keys(skill.levels || {}).sort();
+    return (
+        <article className="rounded-xl bg-black/20 ring-1 ring-white/5 overflow-hidden">
+            <button type="button" onClick={() => setOpen(!open)}
+                className="w-full flex items-center gap-2 px-3 py-2 text-left hover:bg-white/[0.03]">
+                <Swords className="w-3.5 h-3.5 text-rose-300/70 shrink-0" />
+                <span className="text-[13px] font-semibold text-white flex-1">{skill.name}</span>
+                {skill.ref && (
+                    <span className="text-[10px] text-slate-500 italic">↩ {skill.ref}</span>
+                )}
+                <div className="flex gap-1">
+                    {levelKeys.map(lv => (
+                        <span key={lv} className="inline-flex items-center justify-center w-5 h-5 rounded text-[10px] font-bold bg-rose-500/15 text-rose-200 ring-1 ring-rose-400/25">
+                            {lv}
+                        </span>
+                    ))}
+                </div>
+                <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${open ? "rotate-0" : "-rotate-90"}`} />
+            </button>
+            {open && (
+                <div className="px-3 pb-3 pt-1 border-t border-white/5 flex flex-col gap-1.5">
+                    {levelKeys.map(lv => (
+                        <LevelRow key={lv} level={lv} body={skill.levels[lv]} />
+                    ))}
+                    {(skill.extras || []).map((e, i) => (
+                        <div key={`e${i}`} className="rounded-md bg-fuchsia-500/5 ring-1 ring-fuchsia-400/20 px-2.5 py-1.5 text-[12.5px]">
+                            <span className="font-semibold text-fuchsia-200">{e.name}</span>
+                            <span className="text-slate-300"> — {renderInline(e.text)}</span>
+                        </div>
+                    ))}
+                </div>
+            )}
+        </article>
+    );
+}
+
+function LevelRow({ level, body }) {
+    const blocks = useMemo(() => parseBlocks(body), [body]);
+    return (
+        <div className="flex gap-2.5 pt-1.5">
+            <span className="inline-flex items-center justify-center w-6 h-6 rounded-md text-[11px] font-bold bg-rose-500/25 text-rose-100 ring-1 ring-rose-400/30 shrink-0 mt-0.5">
+                {level}
+            </span>
+            <div className="text-[12.5px] text-slate-200 leading-relaxed flex-1 min-w-0">
+                {renderBlocks(blocks)}
+            </div>
+        </div>
     );
 }
