@@ -73,7 +73,7 @@ function ClassCard({ cls, defaultOpen, query }) {
                         <span className="text-[11px] text-slate-500 font-mono">· {(cls.skills || []).length} skills</span>
                     </div>
                     {cls.flavor && (
-                        <p className="text-[12px] text-slate-400 italic leading-relaxed mt-1 line-clamp-2">
+                        <p className="text-[12px] text-slate-400 italic leading-relaxed mt-1">
                             {cls.flavor}
                         </p>
                     )}
@@ -82,11 +82,6 @@ function ClassCard({ cls, defaultOpen, query }) {
             </button>
             {open && (
                 <div className="px-4 pb-4 pt-2 border-t border-white/5 flex flex-col gap-3">
-                    {cls.flavor && (
-                        <blockquote className="text-[12px] text-slate-300 italic leading-relaxed border-l-2 border-rose-400/40 pl-3 py-1 bg-white/[0.02] rounded-r">
-                            {cls.flavor}
-                        </blockquote>
-                    )}
                     {(cls.traits || []).length > 0 && (
                         <div className="rounded-xl bg-amber-500/5 ring-1 ring-amber-400/20 px-3 py-2">
                             <div className="text-[10px] uppercase tracking-widest text-amber-300/70 mb-1.5 flex items-center gap-1.5">
