@@ -62,20 +62,29 @@ function ClassCard({ cls, defaultOpen, query }) {
     return (
         <section className="rounded-2xl border border-white/10 bg-white/[0.02] overflow-hidden">
             <button type="button" onClick={() => setOpen(!open)}
-                className="w-full flex items-center gap-2 px-4 py-3 text-left hover:bg-white/[0.03]">
-                <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-rose-500/20 text-rose-200 ring-1 ring-rose-400/30">
+                className="w-full flex items-start gap-2 px-4 py-3 text-left hover:bg-white/[0.03]">
+                <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-rose-500/20 text-rose-200 ring-1 ring-rose-400/30 mt-0.5 shrink-0">
                     <Users className="w-3.5 h-3.5" />
                 </span>
-                <span className="text-[11px] text-rose-300/70 font-mono shrink-0">{String(cls.num).padStart(2, "0")}</span>
-                <h3 className="text-sm font-bold text-white flex-1">{cls.name}</h3>
-                <span className="text-[11px] text-slate-500 font-mono">{(cls.skills || []).length}</span>
-                <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform ${open ? "rotate-0" : "-rotate-90"}`} />
+                <span className="text-[11px] text-rose-300/70 font-mono shrink-0 mt-1">{String(cls.num).padStart(2, "0")}</span>
+                <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                        <h3 className="text-sm font-bold text-white">{cls.name}</h3>
+                        <span className="text-[11px] text-slate-500 font-mono">· {(cls.skills || []).length} skills</span>
+                    </div>
+                    {cls.flavor && (
+                        <p className="text-[12px] text-slate-400 italic leading-relaxed mt-1 line-clamp-2">
+                            {cls.flavor}
+                        </p>
+                    )}
+                </div>
+                <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform mt-1 shrink-0 ${open ? "rotate-0" : "-rotate-90"}`} />
             </button>
             {open && (
                 <div className="px-4 pb-4 pt-2 border-t border-white/5 flex flex-col gap-3">
                     {cls.flavor && (
-                        <blockquote className="text-[12px] text-slate-400 italic leading-relaxed border-l-2 border-rose-400/30 pl-3 py-1">
-                            {renderInline(cls.flavor.replace(/^[*>]\s*/, "").replace(/\*(.*)\*$/, "$1"))}
+                        <blockquote className="text-[12px] text-slate-300 italic leading-relaxed border-l-2 border-rose-400/40 pl-3 py-1 bg-white/[0.02] rounded-r">
+                            {cls.flavor}
                         </blockquote>
                     )}
                     {(cls.traits || []).length > 0 && (
