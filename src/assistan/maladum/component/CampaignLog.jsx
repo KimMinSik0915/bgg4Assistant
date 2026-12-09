@@ -691,6 +691,28 @@ function StepMain({ mode, party, budget, spent, remaining, scenario, setScenario
                 </div>
             </div>
 
+            {/* 시나리오 개요 (탭 공통) */}
+            {detail && (
+                <section className="rounded-2xl border border-rose-400/20 bg-gradient-to-br from-rose-500/10 to-fuchsia-500/5 p-4 sm:p-5">
+                    <div className="flex items-center gap-2 mb-2 flex-wrap">
+                        <span className="inline-flex items-center rounded-full bg-rose-500/25 px-2 py-0.5 text-[10px] font-bold text-rose-100 ring-1 ring-rose-400/40 tracking-wider uppercase">
+                            {detail.code}
+                        </span>
+                        <h2 className="text-xl font-bold text-white">{detail.ko}</h2>
+                        <span className="text-xs text-slate-400">({detail.en})</span>
+                        {camp && <span className="ml-auto text-[11px] text-slate-500">{camp.ko}</span>}
+                    </div>
+                    {detail.meta && (
+                        <div className="mb-2 rounded-lg bg-amber-500/10 ring-1 ring-amber-400/20 px-3 py-1.5 text-[11px] text-amber-200">
+                            ⓘ {detail.meta}
+                        </div>
+                    )}
+                    <p className="text-[13px] text-slate-200 leading-relaxed whitespace-pre-line italic">
+                        {detail.intro}
+                    </p>
+                </section>
+            )}
+
             {/* 탭 네비게이션 */}
             {detail ? (
                 <>
@@ -773,26 +795,15 @@ function StepMain({ mode, party, budget, spent, remaining, scenario, setScenario
 
 // ---------- Play 탭: 지도 ----------
 function ScenarioMapTab({ detail, onOpenModal }) {
+    if (!detail.mapImage) {
+        return (
+            <div className="rounded-2xl border border-dashed border-white/10 bg-white/[0.02] px-6 py-8 text-center text-sm text-slate-400">
+                이 시나리오는 지도 이미지가 없습니다.
+            </div>
+        );
+    }
     return (
         <div className="flex flex-col gap-4">
-            <section className="rounded-2xl border border-rose-400/20 bg-gradient-to-br from-rose-500/10 to-fuchsia-500/5 p-4 sm:p-5">
-                <div className="flex items-center gap-2 mb-2">
-                    <span className="inline-flex items-center rounded-full bg-rose-500/25 px-2 py-0.5 text-[10px] font-bold text-rose-100 ring-1 ring-rose-400/40 tracking-wider uppercase">
-                        {detail.code}
-                    </span>
-                    <h2 className="text-xl font-bold text-white">{detail.ko}</h2>
-                    <span className="text-xs text-slate-400">({detail.en})</span>
-                </div>
-                {detail.meta && (
-                    <div className="mb-2 rounded-lg bg-amber-500/10 ring-1 ring-amber-400/20 px-3 py-1.5 text-[11px] text-amber-200">
-                        ⓘ {detail.meta}
-                    </div>
-                )}
-                <p className="text-[13px] text-slate-200 leading-relaxed whitespace-pre-line italic">
-                    {detail.intro}
-                </p>
-            </section>
-
             {detail.mapImage && (
                 <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-3">
                     <div className="mb-2 flex items-center justify-between">
