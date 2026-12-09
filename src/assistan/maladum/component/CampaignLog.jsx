@@ -332,11 +332,11 @@ function StepParty({ mode, playerCount, budget, setBudget, party, setParty, spen
                                 className="group text-left rounded-xl bg-white/[0.02] ring-1 ring-white/10 hover:bg-white/[0.06] hover:ring-rose-400/40 overflow-hidden transition"
                             >
                                 {c.image && (
-                                    <div className="aspect-[3/4] w-full overflow-hidden bg-slate-900">
+                                    <div className="aspect-[4/3] w-full overflow-hidden bg-slate-900">
                                         <img
                                             src={c.image}
                                             alt={c.ko}
-                                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                            className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                                             loading="lazy"
                                         />
                                     </div>
@@ -386,8 +386,8 @@ function PartyMemberCard({ idx, member, onRemove, onUpdate }) {
                         <img
                             src={char.image}
                             alt={char.ko}
-                            className="shrink-0 w-14 h-18 rounded-lg object-cover ring-1 ring-rose-400/30"
-                            style={{ aspectRatio: "3/4", width: "3.5rem", height: "4.5rem" }}
+                            className="shrink-0 rounded-lg object-cover ring-1 ring-rose-400/30"
+                            style={{ width: "5rem", height: "3.75rem" }}
                             loading="lazy"
                         />
                     )}
@@ -417,7 +417,8 @@ function PartyMemberCard({ idx, member, onRemove, onUpdate }) {
                             <img
                                 src={cls.image}
                                 alt={cls.ko}
-                                className="w-10 h-10 rounded object-cover ring-1 ring-rose-400/30"
+                                className="rounded object-cover ring-1 ring-rose-400/30"
+                                style={{ width: "4rem", height: "1.25rem" }}
                                 loading="lazy"
                             />
                         )}
@@ -434,7 +435,7 @@ function PartyMemberCard({ idx, member, onRemove, onUpdate }) {
                         </button>
                     </div>
                 ) : (
-                    <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {CLASSES.map(c => (
                             <button
                                 key={c.id}
@@ -443,7 +444,7 @@ function PartyMemberCard({ idx, member, onRemove, onUpdate }) {
                                 title={`${c.ko} · ${c.desc}`}
                             >
                                 {c.image && (
-                                    <div className="aspect-square w-full overflow-hidden bg-slate-900">
+                                    <div className="w-full overflow-hidden bg-slate-900" style={{ aspectRatio: "10/3" }}>
                                         <img
                                             src={c.image}
                                             alt={c.ko}
@@ -452,9 +453,12 @@ function PartyMemberCard({ idx, member, onRemove, onUpdate }) {
                                         />
                                     </div>
                                 )}
-                                <div className="px-1.5 py-1 flex items-center justify-between gap-1">
-                                    <span className="text-[11px] font-semibold text-slate-200 truncate">{c.ko}</span>
-                                    <span className="text-[10px] text-amber-300 tabular-nums shrink-0">{c.cost}</span>
+                                <div className="px-2 py-1.5 flex items-center justify-between gap-2">
+                                    <div className="min-w-0">
+                                        <span className="text-xs font-semibold text-slate-200 truncate">{c.ko}</span>
+                                        <span className="ml-1 text-[10px] text-slate-500">· {c.family}</span>
+                                    </div>
+                                    <span className="text-[11px] font-bold text-amber-300 tabular-nums shrink-0">{c.cost}길더</span>
                                 </div>
                             </button>
                         ))}
