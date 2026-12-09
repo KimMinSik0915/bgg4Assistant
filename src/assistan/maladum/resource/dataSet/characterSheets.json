@@ -1,0 +1,243 @@
+[
+  {
+    "name": "GREET",
+    "name_ko": "그리트",
+    "species": "GROBBLER",
+    "species_ko": "그로블러",
+    "cost": 75,
+    "health": { "default": 3, "max": 4 },
+    "skill": { "default": 2, "max": 5 },
+    "magic": { "default": 1, "max": 4 },
+    "actions": { "default": 2, "max": 3 },
+    "xp": { "default": 2, "max": 19, "max_rank": 5, "ranks": [5, 5, 4, 3, 2] },
+    "special_skills": [
+      { "name": "BARTER", "name_ko": "흥정", "type": "skill", "category": "Support", "category_ko": "지원", "level": 1, "max_level": 1, "in_armour_slot": false },
+      { "name": "TRICKS OF THE TRADE", "name_ko": "직업의 비결", "type": "skill", "category": "Cunning", "category_ko": "교활", "level": 1, "max_level": 1, "in_armour_slot": false }
+    ]
+  },
+  {
+    "name": "GROGMAR",
+    "name_ko": "그로그마르",
+    "species": "ORMEN",
+    "species_ko": "오르멘",
+    "cost": 73,
+    "health": { "default": 5, "max": 7 },
+    "skill": { "default": 1, "max": 3 },
+    "magic": { "default": 1, "max": 3 },
+    "actions": { "default": 2, "max": 2 },
+    "xp": { "default": 2, "max": 15, "max_rank": 4, "ranks": [4, 4, 4, 3] },
+    "special_skills": [
+      { "name": "Size 2", "name_ko": "크기 2", "type": "innate_ability", "value": 2, "in_armour_slot": false },
+      { "name": "Unarmed Combat 2", "name_ko": "맨손 전투 2", "type": "innate_ability", "value": 2, "in_armour_slot": false },
+      { "name": "QUICK RECOVERY", "name_ko": "빠른 회복", "type": "skill", "category": "Endurance", "category_ko": "인내", "level": 1, "max_level": 2, "in_armour_slot": true }
+    ]
+  },
+  {
+    "name": "HENDLEY",
+    "name_ko": "헨들리",
+    "species": "DWELLA",
+    "species_ko": "드웰라",
+    "cost": 75,
+    "health": { "default": 4, "max": 7 },
+    "skill": { "default": 3, "max": 6 },
+    "magic": { "default": 1, "max": 3 },
+    "actions": { "default": 2, "max": 2 },
+    "xp": { "default": 2, "max": 18, "max_rank": 5, "ranks": [4, 5, 4, 3, 2] },
+    "special_skills": [
+      { "name": "Night Sight", "name_ko": "야간 시야", "type": "innate_ability", "in_armour_slot": false },
+      { "name": "SMITHING", "name_ko": "대장장이 기술", "type": "skill", "category": "Townsfolk", "category_ko": "주민", "level": 1, "max_level": 1, "in_armour_slot": false },
+      { "name": "ONSLAUGHT", "name_ko": "맹공", "type": "skill", "category": "Endurance", "category_ko": "인내", "level": 1, "max_level": 1, "in_armour_slot": true }
+    ]
+  },
+  {
+    "name": "KRIGA",
+    "name_ko": "크리가",
+    "species": "HUMAN",
+    "species_ko": "인간",
+    "cost": 73,
+    "health": { "default": 4, "max": 6 },
+    "skill": { "default": 2, "max": 6 },
+    "magic": { "default": 1, "max": 3 },
+    "actions": { "default": 2, "max": 2 },
+    "xp": { "default": 3, "max": 18, "max_rank": 5, "ranks": [5, 4, 4, 3, 2] },
+    "special_skills": [
+      { "name": "Relentless", "name_ko": "무자비", "type": "innate_ability", "in_armour_slot": false }
+    ]
+  },
+  {
+    "name": "MORANNA",
+    "name_ko": "모라나",
+    "species": "HUMAN",
+    "species_ko": "인간",
+    "cost": 80,
+    "health": { "default": 3, "max": 4 },
+    "skill": { "default": 2, "max": 4 },
+    "magic": { "default": 2, "max": 7 },
+    "actions": { "default": 2, "max": 3 },
+    "xp": { "default": 2, "max": 21, "max_rank": 5, "ranks": [6, 5, 4, 3, 3] },
+    "special_skills": [
+      { "name": "IMPERVIOUS", "name_ko": "불굴", "type": "skill", "category": "Endurance", "category_ko": "인내", "level": 1, "max_level": 1, "in_armour_slot": false },
+      { "name": "MALACYTE MASTERY", "name_ko": "말라사이트 숙련", "type": "skill", "category": "Magic", "category_ko": "마법", "level": 1, "max_level": 2, "in_armour_slot": false },
+      { "name": "ACROBATICS", "name_ko": "곡예", "type": "skill", "category": "Agility", "category_ko": "민첩", "level": 1, "max_level": 1, "in_armour_slot": true }
+    ]
+  },
+  {
+    "name": "NERINDA",
+    "name_ko": "네린다",
+    "species": "HUMAN",
+    "species_ko": "인간",
+    "cost": 80,
+    "health": { "default": 4, "max": 6 },
+    "skill": { "default": 2, "max": 6 },
+    "magic": { "default": 1, "max": 3 },
+    "actions": { "default": 2, "max": 3 },
+    "xp": { "default": 3, "max": 17, "max_rank": 5, "ranks": [5, 4, 3, 3, 2] },
+    "special_skills": [
+      { "name": "Unarmed Combat 1", "name_ko": "맨손 전투 1", "type": "innate_ability", "value": 1, "in_armour_slot": false },
+      { "name": "WEAPONS MASTER", "name_ko": "무기 숙련", "type": "skill", "category": "Melee", "category_ko": "근접", "level": 1, "max_level": 1, "in_armour_slot": false },
+      { "name": "FLEET OF FOOT", "name_ko": "날쌘 발걸음", "type": "skill", "category": "Agility", "category_ko": "민첩", "level": 1, "max_level": 1, "in_armour_slot": true }
+    ]
+  },
+  {
+    "name": "SYRIO",
+    "name_ko": "시리오",
+    "species": "ELD",
+    "species_ko": "엘드",
+    "cost": 64,
+    "health": { "default": 4, "max": 6 },
+    "skill": { "default": 1, "max": 4 },
+    "magic": { "default": 1, "max": 4 },
+    "actions": { "default": 2, "max": 2 },
+    "xp": { "default": 3, "max": 16, "max_rank": 4, "ranks": [5, 4, 4, 3] },
+    "special_skills": [
+      { "name": "REFLEXES", "name_ko": "반사 신경", "type": "skill", "category": "Agility", "category_ko": "민첩", "level": 1, "max_level": 1, "in_armour_slot": false },
+      { "name": "Fast 1", "name_ko": "신속 1", "type": "innate_ability", "value": 1, "in_armour_slot": true }
+    ]
+  },
+  {
+    "name": "UNGER",
+    "name_ko": "웅거",
+    "species": "TREGAR",
+    "species_ko": "트레가",
+    "cost": 73,
+    "health": { "default": 3, "max": 5 },
+    "skill": { "default": 2, "max": 5 },
+    "magic": { "default": 2, "max": 4 },
+    "actions": { "default": 2, "max": 3 },
+    "xp": { "default": 2, "max": 19, "max_rank": 4, "ranks": [6, 5, 4, 4] },
+    "special_skills": [
+      { "name": "PERSUASION", "name_ko": "설득", "type": "skill", "category": "Cunning", "category_ko": "교활", "level": 1, "max_level": 2, "in_armour_slot": false },
+      { "name": "DETECT", "name_ko": "탐지", "type": "spell", "school": "Elemental", "school_ko": "원소", "level": 1, "in_armour_slot": true }
+    ]
+  },
+  {
+    "name": "ARIAH",
+    "name_ko": "아리아",
+    "species": "HUMAN",
+    "species_ko": "인간",
+    "cost": 73,
+    "health": { "default": 3, "max": 6 },
+    "skill": { "default": 1, "max": 5 },
+    "magic": { "default": 2, "max": 4 },
+    "actions": { "default": 2, "max": 2 },
+    "xp": { "default": 2, "current_marked": 3, "max": 21, "max_rank": 5, "ranks": [6, 4, 5, 3, 3] },
+    "special_skills": [
+      { "name": "TACTICAL GIFT", "name_ko": "전술적 재능", "type": "skill", "category": "Support", "category_ko": "지원", "level": 1, "max_level": 2, "in_armour_slot": false },
+      { "name": "RANGED EXPERT", "name_ko": "원거리 전문가", "type": "skill", "category": "Ranged", "category_ko": "원거리", "level": 1, "max_level": 1, "in_armour_slot": true }
+    ]
+  },
+  {
+    "name": "ARTAIN",
+    "name_ko": "아르테인",
+    "species": "HUMAN",
+    "species_ko": "인간",
+    "cost": 61,
+    "health": { "default": 3, "max": 5 },
+    "skill": { "default": 2, "max": 4 },
+    "magic": { "default": 2, "max": 5 },
+    "actions": { "default": 2, "max": 2 },
+    "xp": { "default": 1, "max": 14, "max_rank": 4, "ranks": [4, 4, 3, 3] },
+    "special_skills": [
+      { "name": "ENTERTAINER", "name_ko": "예인", "type": "skill", "category": "Townsfolk", "category_ko": "주민", "level": 2, "max_level": 2, "in_armour_slot": false }
+    ]
+  },
+  {
+    "name": "BEREN",
+    "name_ko": "베렌",
+    "species": "HUMAN",
+    "species_ko": "인간",
+    "cost": 71,
+    "health": { "default": 3, "max": 5 },
+    "skill": { "default": 1, "max": 3 },
+    "magic": { "default": 3, "max": 7 },
+    "actions": { "default": 2, "max": 2 },
+    "xp": { "default": 4, "max": 20, "max_rank": 5, "ranks": [6, 5, 3, 3, 3] },
+    "special_skills": [
+      { "name": "NATURAL REMEDIES", "name_ko": "자연 치유법", "type": "skill", "category": "Survival", "category_ko": "생존", "level": 1, "max_level": 1, "in_armour_slot": false },
+      { "name": "READY FOR ANYTHING", "name_ko": "만반의 대비", "type": "skill", "category": "Survival", "category_ko": "생존", "level": 1, "max_level": 1, "in_armour_slot": true }
+    ]
+  },
+  {
+    "name": "BRAHM",
+    "name_ko": "브람",
+    "species": "HUMAN",
+    "species_ko": "인간",
+    "cost": 90,
+    "health": { "default": 4, "max": 6 },
+    "skill": { "default": 2, "max": 5 },
+    "magic": { "default": 2, "max": 4 },
+    "actions": { "default": 2, "max": 3 },
+    "xp": { "default": 4, "max": 23, "max_rank": 5, "ranks": [6, 5, 5, 4, 3] },
+    "special_skills": [
+      { "name": "Immunity: Terrifying", "name_ko": "공포 면역", "type": "innate_ability", "in_armour_slot": false },
+      { "name": "WEAPONS MASTER", "name_ko": "무기 숙련", "type": "skill", "category": "Melee", "category_ko": "근접", "level": 1, "max_level": 2, "in_armour_slot": false },
+      { "name": "RANGED EXPERT", "name_ko": "원거리 전문가", "type": "skill", "category": "Ranged", "category_ko": "원거리", "level": 1, "max_level": 1, "in_armour_slot": true }
+    ]
+  },
+  {
+    "name": "CALLAN",
+    "name_ko": "칼란",
+    "species": "HUMAN",
+    "species_ko": "인간",
+    "cost": 54,
+    "health": { "default": 4, "max": 5 },
+    "skill": { "default": 1, "max": 4 },
+    "magic": { "default": 1, "max": 3 },
+    "actions": { "default": 2, "max": 2 },
+    "xp": { "default": 1, "max": 13, "max_rank": 4, "ranks": [4, 3, 4, 2] },
+    "special_skills": [
+      { "name": "FRENZY", "name_ko": "광란", "type": "skill", "category": "Melee", "category_ko": "근접", "level": 1, "max_level": 1, "in_armour_slot": false }
+    ]
+  },
+  {
+    "name": "EMMERIK",
+    "name_ko": "에메릭",
+    "species": "HUMAN",
+    "species_ko": "인간",
+    "cost": 60,
+    "health": { "default": 3, "max": 5 },
+    "skill": { "default": 1, "max": 3 },
+    "magic": { "default": 3, "max": 6 },
+    "actions": { "default": 2, "max": 2 },
+    "xp": { "default": 1, "max": 17, "max_rank": 4, "ranks": [6, 5, 3, 3] },
+    "special_skills": [
+      { "name": "LOREMASTER", "name_ko": "전승의 대가", "type": "skill", "category": "Townsfolk", "category_ko": "주민", "level": 1, "max_level": 1, "in_armour_slot": false }
+    ]
+  },
+  {
+    "name": "GALEN",
+    "name_ko": "갈렌",
+    "species": "ELD",
+    "species_ko": "엘드",
+    "cost": 75,
+    "health": { "default": 3, "max": 5 },
+    "skill": { "default": 2, "max": 5 },
+    "magic": { "default": 2, "max": 4 },
+    "actions": { "default": 2, "max": 3 },
+    "xp": { "default": 1, "max": 16, "max_rank": 4, "ranks": [5, 4, 3, 4] },
+    "special_skills": [
+      { "name": "AMBUSH", "name_ko": "매복 기습", "type": "skill", "category": "Stealth", "category_ko": "은신", "level": 1, "max_level": 2, "in_armour_slot": false },
+      { "name": "Plunderer", "name_ko": "약탈자", "type": "innate_ability", "in_armour_slot": true }
+    ]
+  }
+]

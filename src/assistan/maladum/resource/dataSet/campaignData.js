@@ -5,21 +5,21 @@ const CHA_IMG = "/maladum/cards/cha";
 const CL_IMG  = "/maladum/cards/cl";
 
 export const CHARACTERS = [
-    { id: "callan",   ko: "칼란 헤이우드",   en: "Callan Haywood",   race: "인간",   cost: 18, recommended: true,  note: "근접 전투·방어",       image: `${CHA_IMG}/callan.jpg` },
-    { id: "greet",    ko: "그리트",          en: "Greet",            race: "그로블러", cost: 16, recommended: true,  note: "잠입·수색·지원",       image: `${CHA_IMG}/greet.jpg` },
-    { id: "moranna",  ko: "모라나",          en: "Moranna",          race: "인간",   cost: 20, recommended: true,  note: "말라다르 마법형",       image: `${CHA_IMG}/moranna.jpg` },
-    { id: "syrio",    ko: "시리오 펠룬",     en: "Syrio Fel'run",    race: "엘드",   cost: 18, recommended: true,  note: "명사수·정찰",           image: `${CHA_IMG}/syrio.jpg` },
-    { id: "beren",    ko: "베렌 테미스",     en: "Beren Themis",     race: "인간",   cost: 22, note: "노련한 원로 마법사",   image: `${CHA_IMG}/beren.jpg` },
-    { id: "nerinda",  ko: "네린다 파샤",     en: "Nerinda Pasha",    race: "인간",   cost: 20, note: "암살·기동",             image: `${CHA_IMG}/nerinda.jpg` },
-    { id: "grogmar",  ko: "회색의 그로그마르", en: "Grogmar of the Grey", race: "오르멘", cost: 22, note: "전선 돌파 전사",   image: `${CHA_IMG}/grogmar.jpg` },
-    { id: "ariah",    ko: "아리아",          en: "Ariah",            race: "인간",   cost: 18, note: "원거리 전문",           expansion: "에일과 모험", image: `${CHA_IMG}/ariah.jpg` },
-    { id: "artain",   ko: "아르테인",        en: "Artain",           race: "인간",   cost: 19, note: "치유·오라 지원",        expansion: "에일과 모험", image: `${CHA_IMG}/artain.jpg` },
-    { id: "brahm",    ko: "브람",            en: "Brahm",            race: "인간",   cost: 17, note: "노련한 전투 감각",      expansion: "에일과 모험", image: `${CHA_IMG}/brahm.jpg` },
-    { id: "emmerik",  ko: "에메릭",          en: "Emmerik",          race: "인간",   cost: 21, note: "마법·학식",             expansion: "에일과 모험", image: `${CHA_IMG}/emmerik.jpg` },
-    { id: "galen",    ko: "갈렌",            en: "Galen",            race: "엘드",   cost: 19, note: "기동·사격",             expansion: "에일과 모험", image: `${CHA_IMG}/galen.jpg` },
-    { id: "hendley",  ko: "헨들리",          en: "Hendley",          race: "드웰라", cost: 19, note: "양손 곤봉 전사",        expansion: "에일과 모험", image: `${CHA_IMG}/hendley.jpg` },
-    { id: "kriga",    ko: "크리가",          en: "Kriga",            race: "인간",   cost: 20, note: "근접 강타 여전사",      expansion: "에일과 모험", image: `${CHA_IMG}/kriga.jpg` },
-    { id: "unger",    ko: "웅거",            en: "Unger",            race: "트레가", cost: 23, note: "거구 전선 압도",        expansion: "에일과 모험", image: `${CHA_IMG}/unger.jpg` },
+    { id: "callan",   ko: "칼란 헤이우드",   en: "Callan Haywood",   race: "인간",   cost: 54, recommended: true,  note: "근접 전투·방어",       image: `${CHA_IMG}/callan.jpg` },
+    { id: "greet",    ko: "그리트",          en: "Greet",            race: "그로블러", cost: 75, recommended: true, note: "잠입·수색·지원",       image: `${CHA_IMG}/greet.jpg` },
+    { id: "moranna",  ko: "모라나",          en: "Moranna",          race: "인간",   cost: 80, recommended: true,  note: "말라다르 마법형",       image: `${CHA_IMG}/moranna.jpg` },
+    { id: "syrio",    ko: "시리오 펠룬",     en: "Syrio Fel'run",    race: "엘드",   cost: 64, recommended: true,  note: "명사수·정찰",           image: `${CHA_IMG}/syrio.jpg` },
+    { id: "beren",    ko: "베렌 테미스",     en: "Beren Themis",     race: "인간",   cost: 71, note: "노련한 원로 마법사",   image: `${CHA_IMG}/beren.jpg` },
+    { id: "nerinda",  ko: "네린다 파샤",     en: "Nerinda Pasha",    race: "인간",   cost: 80, note: "암살·기동",             image: `${CHA_IMG}/nerinda.jpg` },
+    { id: "grogmar",  ko: "회색의 그로그마르", en: "Grogmar of the Grey", race: "오르멘", cost: 73, note: "전선 돌파 전사",   image: `${CHA_IMG}/grogmar.jpg` },
+    { id: "ariah",    ko: "아리아",          en: "Ariah",            race: "인간",   cost: 73, note: "원거리 전문",           expansion: "에일과 모험", image: `${CHA_IMG}/ariah.jpg` },
+    { id: "artain",   ko: "아르테인",        en: "Artain",           race: "인간",   cost: 61, note: "치유·오라 지원",        expansion: "에일과 모험", image: `${CHA_IMG}/artain.jpg` },
+    { id: "brahm",    ko: "브람",            en: "Brahm",            race: "인간",   cost: 90, note: "노련한 전투 감각",      expansion: "에일과 모험", image: `${CHA_IMG}/brahm.jpg` },
+    { id: "emmerik",  ko: "에메릭",          en: "Emmerik",          race: "인간",   cost: 60, note: "마법·학식",             expansion: "에일과 모험", image: `${CHA_IMG}/emmerik.jpg` },
+    { id: "galen",    ko: "갈렌",            en: "Galen",            race: "엘드",   cost: 75, note: "기동·사격",             expansion: "에일과 모험", image: `${CHA_IMG}/galen.jpg` },
+    { id: "hendley",  ko: "헨들리",          en: "Hendley",          race: "드웰라", cost: 75, note: "양손 곤봉 전사",        expansion: "에일과 모험", image: `${CHA_IMG}/hendley.jpg` },
+    { id: "kriga",    ko: "크리가",          en: "Kriga",            race: "인간",   cost: 73, note: "근접 강타 여전사",      expansion: "에일과 모험", image: `${CHA_IMG}/kriga.jpg` },
+    { id: "unger",    ko: "웅거",            en: "Unger",            race: "트레가", cost: 73, note: "거구 전선 압도",        expansion: "에일과 모험", image: `${CHA_IMG}/unger.jpg` },
 ];
 
 // 실제 보유 보드 17개 (classBoards.json 번호 순)
