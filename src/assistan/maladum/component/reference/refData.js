@@ -2,8 +2,9 @@ import quickRef from "../../resource/dataSet/quickRef.json";
 import rulebook from "../../resource/dataSet/rulebook.json";
 import faqData from "../../resource/dataSet/faq.json";
 import terrainData from "../../resource/dataSet/terrain.json";
+import classBoardsData from "../../resource/dataSet/classBoards.json";
 
-export { quickRef, rulebook, faqData, terrainData };
+export { quickRef, rulebook, faqData, terrainData, classBoardsData };
 
 // 빠른 참조 섹션 번호 → id 매핑
 export function getQuickSection(number) {
@@ -243,6 +244,22 @@ export function buildSearchIndex() {
             text: body,
             hay: `${sec.title} ${body}`.toLowerCase(),
             ref: { terrainSection: sec.number },
+        });
+    }
+
+    // 8.7. 클래스 — classBoards.json의 섹션별 본문
+    for (const sec of (classBoardsData.sections || [])) {
+        const re = new RegExp(`^## ${sec.num}\\.\\s+[^\\n]+\\n([\\s\\S]*?)(?=^##\\s|\\Z)`, "m");
+        const m = classBoardsData.markdown.match(re);
+        const body = m ? m[1].trim() : "";
+        out.push({
+            kind: "class-board",
+            category: "클래스",
+            subcategory: "직업 보드",
+            title: `${sec.num}. ${sec.title}`,
+            text: body,
+            hay: `${sec.title} ${body}`.toLowerCase(),
+            ref: { classSection: sec.num },
         });
     }
 

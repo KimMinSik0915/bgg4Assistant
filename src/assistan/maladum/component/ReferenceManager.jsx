@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { BookMarked, ListOrdered, BookOpenText, Package, HelpCircle } from "lucide-react";
+import { BookMarked, ListOrdered, BookOpenText, Package, HelpCircle, Users } from "lucide-react";
 
 import IconReference from "./reference/IconReference";
 import RoundActionsRef from "./reference/RoundActionsRef";
@@ -16,6 +16,7 @@ import CoreConceptsRef from "./reference/CoreConceptsRef";
 import QuestCampaignRef from "./reference/QuestCampaignRef";
 import FaqRef from "./reference/FaqRef";
 import CombatPostGameRef from "./reference/CombatPostGameRef";
+import ClassBoardsRef from "./reference/ClassBoardsRef";
 import GlobalSearch from "./reference/GlobalSearch";
 
 const CATEGORIES = [
@@ -63,6 +64,15 @@ const CATEGORIES = [
             { id: "spellsskills", title: "주문·기술 사전",    Component: SpellsSkillsRef },
             { id: "iconrules",    title: "아이콘·아이템 규칙", Component: IconRulesRef },
             { id: "icons",        title: "아이콘",            Component: IconReference },
+        ],
+    },
+    {
+        id: "classes",
+        label: "클래스",
+        icon: Users,
+        desc: "25개 직업 보드 — 앞·뒷면 기술 전체 일람",
+        sections: [
+            { id: "class-boards", title: "직업 보드", Component: ClassBoardsRef },
         ],
     },
     {
