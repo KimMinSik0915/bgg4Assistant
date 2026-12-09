@@ -247,18 +247,15 @@ export function buildSearchIndex() {
         });
     }
 
-    // 8.7. 클래스 — classBoards.json의 섹션별 본문
+    // 8.7. 클래스 — classBoards.json 섹션별
     for (const sec of (classBoardsData.sections || [])) {
-        const re = new RegExp(`^## ${sec.num}\\.\\s+[^\\n]+\\n([\\s\\S]*?)(?=^##\\s|\\Z)`, "m");
-        const m = classBoardsData.markdown.match(re);
-        const body = m ? m[1].trim() : "";
         out.push({
             kind: "class-board",
             category: "클래스",
             subcategory: "직업 보드",
             title: `${sec.num}. ${sec.title}`,
-            text: body,
-            hay: `${sec.title} ${body}`.toLowerCase(),
+            text: sec.body,
+            hay: `${sec.title} ${sec.body}`.toLowerCase(),
             ref: { classSection: sec.num },
         });
     }
