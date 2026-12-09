@@ -288,20 +288,51 @@ function renderTable(b, i) {
 
 // ---------- 블록 필터링 ----------
 // 쿼리에 매치되는 블록 + 그 바로 위의 heading 체인을 유지
+// list / table 블록은 내부 item·row 레벨까지 세분화해서 매치된 것만 남긴다.
 function filterBlocksByQuery(blocks, q) {
     if (!q) return blocks;
     const query = q.toLowerCase();
-    const matchesBlock = (b) => {
-        if (b.type === "p" || b.type === "quote" || b.type === "heading") return (b.text || "").toLowerCase().includes(query);
-        if (b.type === "list") return b.items.some(it => (it.text || "").toLowerCase().includes(query) || (it.sub || []).some(s => s.toLowerCase().includes(query)));
-        if (b.type === "table") return [...(b.header || []), ...(b.rows || []).flat()].some(c => (c || "").toLowerCase().includes(query));
-        return false;
+
+    // 블록을 (filtered 블록 or null)로 변환
+    const refineBlock = (b) => {
+        if (b.type === "heading") return null;  // heading 단독 매치는 뒤에서 체인 유지로 처리
+        if (b.type === "p" || b.type === "quote") {
+            return (b.text || "").toLowerCase().includes(query) ? b : null;
+        }
+        if (b.type === "list") {
+            const items = b.items
+                .map(it => {
+                    const itText = (it.text || "").toLowerCase();
+                    const subAll = (it.sub || []);
+                    const subMatch = subAll.filter(s => s.toLowerCase().includes(query));
+                    if (itText.includes(query)) {
+                        // item 자체 매치 → sub 전부 유지
+                        return it;
+                    }
+                    if (subMatch.length > 0) {
+                        return { ...it, sub: subMatch };
+                    }
+                    return null;
+                })
+                .filter(Boolean);
+            return items.length > 0 ? { ...b, items } : null;
+        }
+        if (b.type === "table") {
+            const headerMatches = (b.header || []).some(c => (c || "").toLowerCase().includes(query));
+            const rows = (b.rows || []).filter(row => row.some(c => (c || "").toLowerCase().includes(query)));
+            if (headerMatches) return b;  // 헤더가 매치면 전체 표
+            return rows.length > 0 ? { ...b, rows } : null;
+        }
+        return null;
     };
-    // 매치된 블록을 포함하는 heading 섹션(그 heading과 다음 동일 또는 상위 heading 사이) 모두 유지
-    const keep = new Array(blocks.length).fill(false);
+
+    // 각 블록을 refined로 (match 여부 판단용)
+    const refined = blocks.map(refineBlock);
+    // keep[i] = refined 블록을 그대로 쓸지 / heading 체인 유지용으로 포함할지
+    const keep = new Array(blocks.length).fill(null);  // null | refinedBlock | heading
     for (let i = 0; i < blocks.length; i++) {
-        if (matchesBlock(blocks[i])) {
-            keep[i] = true;
+        if (refined[i]) {
+            keep[i] = refined[i];
             // 직전 heading 체인 유지
             const seenLevels = [];
             for (let j = i - 1; j >= 0; j--) {
@@ -309,13 +340,13 @@ function filterBlocksByQuery(blocks, q) {
                     const lv = blocks[j].level;
                     if (seenLevels.length === 0 || lv < seenLevels[0]) {
                         seenLevels.unshift(lv);
-                        keep[j] = true;
+                        if (!keep[j]) keep[j] = blocks[j];  // heading 원본 삽입
                     }
                 }
             }
         }
     }
-    return blocks.filter((_, i) => keep[i]);
+    return keep.filter(Boolean);
 }
 
 // ---------- 컴포넌트 ----------
