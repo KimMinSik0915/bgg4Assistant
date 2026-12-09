@@ -8,6 +8,7 @@ import StatusEffectsRef from "./reference/StatusEffectsRef";
 import NpcPostGameRef from "./reference/NpcPostGameRef";
 import AdventurerActionsRef from "./reference/AdventurerActionsRef";
 import TerrainPartyRef from "./reference/TerrainPartyRef";
+import TerrainDetailRef from "./reference/TerrainDetailRef";
 import IconRulesRef from "./reference/IconRulesRef";
 import SpellsSkillsRef from "./reference/SpellsSkillsRef";
 import OverviewRef from "./reference/OverviewRef";
@@ -46,10 +47,11 @@ const CATEGORIES = [
         icon: BookOpenText,
         desc: "룰 해석 필요할 때 보는 전체 룰북 본문",
         sections: [
-            { id: "adventurer",  title: "행동·기술·마법",         Component: AdventurerActionsRef },
-            { id: "terrain",     title: "지형·파티",              Component: TerrainPartyRef },
-            { id: "quest",       title: "퀘스트·캠페인",          Component: QuestCampaignRef },
-            { id: "combat-post", title: "전투 세부·사후 정산 상세", Component: CombatPostGameRef },
+            { id: "adventurer",     title: "행동·기술·마법",         Component: AdventurerActionsRef },
+            { id: "terrain",        title: "지형·파티",              Component: TerrainPartyRef },
+            { id: "terrain-detail", title: "지형 상세",              Component: TerrainDetailRef },
+            { id: "quest",          title: "퀘스트·캠페인",          Component: QuestCampaignRef },
+            { id: "combat-post",    title: "전투 세부·사후 정산 상세", Component: CombatPostGameRef },
         ],
     },
     {

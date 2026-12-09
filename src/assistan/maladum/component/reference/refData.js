@@ -1,8 +1,9 @@
 import quickRef from "../../resource/dataSet/quickRef.json";
 import rulebook from "../../resource/dataSet/rulebook.json";
 import faqData from "../../resource/dataSet/faq.json";
+import terrainData from "../../resource/dataSet/terrain.json";
 
-export { quickRef, rulebook, faqData };
+export { quickRef, rulebook, faqData, terrainData };
 
 // 빠른 참조 섹션 번호 → id 매핑
 export function getQuickSection(number) {
@@ -228,7 +229,24 @@ export function buildSearchIndex() {
         });
     }
 
-    // 8. FAQ — faq.json의 섹션별 Q/A
+    // 8.5. 지형 상세 (terrain.json) — 섹션 단위 record
+    for (const sec of (terrainData.sections || [])) {
+        // 각 섹션 본문을 markdown에서 추출: "## N. title" 부터 다음 "## " 전까지
+        const re = new RegExp(`^## ${sec.number}\\.?\\s+[^\\n]+\\n([\\s\\S]*?)(?=^##\\s|\\Z)`, "m");
+        const m = terrainData.markdown.match(re);
+        const body = m ? m[1].trim() : "";
+        out.push({
+            kind: "terrain-detail",
+            category: "상세 규칙",
+            subcategory: "지형 상세",
+            title: `${sec.number}. ${sec.title}`,
+            text: body,
+            hay: `${sec.title} ${body}`.toLowerCase(),
+            ref: { terrainSection: sec.number },
+        });
+    }
+
+    // 9. FAQ — faq.json의 섹션별 Q/A
     for (const sec of faqData.sections) {
         for (const e of sec.entries) {
             out.push({
