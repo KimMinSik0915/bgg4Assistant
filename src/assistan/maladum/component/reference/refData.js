@@ -247,16 +247,13 @@ export function buildSearchIndex() {
         });
     }
 
-    // 8.7. 클래스 — classBoards.json: 각 직업의 각 스킬을 레코드 하나로
+    // 8.7. 클래스 — classBoards.json: 각 직업의 각 스킬 + 각 주문을 레코드 하나로
     for (const cls of (classBoardsData.classes || [])) {
         for (const sk of (cls.skills || [])) {
-            const levelText = Object.entries(sk.levels || {})
+            const text = Object.entries(sk.levels || {})
                 .sort(([a], [b]) => Number(a) - Number(b))
                 .map(([lv, body]) => `Lv${lv}: ${body}`)
                 .join("  ");
-            const extrasText = (sk.extras || [])
-                .map(e => `${e.name}: ${e.text}`).join("  ");
-            const text = [levelText, extrasText].filter(Boolean).join("  ");
             out.push({
                 kind: "class-board",
                 category: "클래스",
@@ -265,6 +262,17 @@ export function buildSearchIndex() {
                 text,
                 hay: `${cls.name} ${sk.name} ${text}`.toLowerCase(),
                 ref: { classNum: cls.num, skillName: sk.name },
+            });
+        }
+        for (const sp of (cls.spells || [])) {
+            out.push({
+                kind: "class-spell",
+                category: "클래스",
+                subcategory: `${cls.name} · 주문`,
+                title: sp.name,
+                text: sp.body,
+                hay: `${cls.name} ${sp.name} ${sp.body}`.toLowerCase(),
+                ref: { classNum: cls.num, spellName: sp.name },
             });
         }
     }
