@@ -1,0 +1,342 @@
+[
+  {
+    "name": "ASSASSIN",
+    "name_ko": "암살자",
+    "cost": 13,
+    "stat_modifiers": {},
+    "innate_abilities": [
+      { "name": "Scramble 2/3", "name_ko": "기어오르기 2/3", "climb": 2, "jump": 3 }
+    ],
+    "innate_spells": [],
+    "spells": null,
+    "skills": [
+      { "name": "REFLEXES", "name_ko": "반사 신경", "category": "Agility", "category_ko": "민첩", "default_level": 0, "max_level": 3 },
+      { "name": "COMBAT ARTS", "name_ko": "전투 기술", "category": "Agility", "category_ko": "민첩", "default_level": 0, "max_level": 3 },
+      { "name": "ACROBATICS", "name_ko": "곡예", "category": "Agility", "category_ko": "민첩", "default_level": 0, "max_level": 3 },
+      { "name": "HARD TO HIT", "name_ko": "맞히기 어려움", "category": "Stealth", "category_ko": "은신", "default_level": 0, "max_level": 3 },
+      { "name": "DISARM", "name_ko": "무장 해제", "category": "Melee", "category_ko": "근접", "default_level": 0, "max_level": 3 },
+      { "name": "TRICK SHOT", "name_ko": "묘기 사격", "category": "Ranged", "category_ko": "원거리", "default_level": 0, "max_level": 3 },
+      { "name": "QUICK RECOVERY", "name_ko": "빠른 회복", "category": "Endurance", "category_ko": "인내", "default_level": 0, "max_level": 3 },
+      { "name": "MALACYTE MASTERY", "name_ko": "말라사이트 숙련", "category": "Magic", "category_ko": "마법", "default_level": 1, "max_level": 1 }
+    ]
+  },
+  {
+    "name": "BARBARIAN",
+    "name_ko": "야만인",
+    "cost": 7,
+    "stat_modifiers": { "unarmed_combat": 1 },
+    "innate_abilities": [],
+    "innate_spells": [
+      { "name": "STRENGTH", "name_ko": "괴력", "school": "Elemental", "school_ko": "원소" }
+    ],
+    "spells": null,
+    "skills": [
+      { "name": "FRENZY", "name_ko": "광분", "category": "Melee", "category_ko": "근접", "default_level": 0, "max_level": 3 },
+      { "name": "REFLEXES", "name_ko": "반사 신경", "category": "Agility", "category_ko": "민첩", "default_level": 0, "max_level": 3 },
+      { "name": "BRUTAL ASSAULT", "name_ko": "잔혹한 맹습", "category": "Melee", "category_ko": "근접", "default_level": 0, "max_level": 3 },
+      { "name": "ONSLAUGHT", "name_ko": "맹공", "category": "Endurance", "category_ko": "인내", "default_level": 0, "max_level": 3 },
+      { "name": "IMPERVIOUS", "name_ko": "불굴", "category": "Endurance", "category_ko": "인내", "default_level": 0, "max_level": 3 },
+      { "name": "COMBAT ARTS", "name_ko": "전투 기술", "category": "Agility", "category_ko": "민첩", "default_level": 0, "max_level": 3 },
+      { "name": "INTIMIDATING", "name_ko": "위협", "category": "Support", "category_ko": "지원", "default_level": 0, "max_level": 3 }
+    ]
+  },
+  {
+    "name": "BLACKSMITH",
+    "name_ko": "대장장이",
+    "cost": 9,
+    "stat_modifiers": {},
+    "innate_abilities": [],
+    "innate_spells": [
+      { "name": "WEAKEN ARMOUR", "name_ko": "방어구 약화", "school": "Nature", "school_ko": "자연" }
+    ],
+    "spells": null,
+    "skills": [
+      { "name": "SMITHING", "name_ko": "대장장이 기술", "category": "Townsfolk", "category_ko": "주민", "default_level": 0, "max_level": 3 },
+      { "name": "WEAPONS MASTER", "name_ko": "무기 달인", "category": "Melee", "category_ko": "근접", "default_level": 0, "max_level": 3 },
+      { "name": "STEADY", "name_ko": "부동", "category": "Endurance", "category_ko": "인내", "default_level": 0, "max_level": 3 },
+      { "name": "IMPERVIOUS", "name_ko": "불굴", "category": "Endurance", "category_ko": "인내", "default_level": 0, "max_level": 3 },
+      { "name": "RANGED EXPERT", "name_ko": "원거리 전문가", "category": "Ranged", "category_ko": "원거리", "default_level": 0, "max_level": 3 },
+      { "name": "BARTER", "name_ko": "흥정", "category": "Support", "category_ko": "지원", "default_level": 0, "max_level": 3 },
+      { "name": "TRICKS OF THE TRADE", "name_ko": "직업의 비결", "category": "Cunning", "category_ko": "교활", "default_level": 0, "max_level": 2 },
+      { "name": "DUCK FOR COVER", "name_ko": "엄폐 숙이기", "category": "Stealth", "category_ko": "은신", "default_level": 0, "max_level": 2 }
+    ]
+  },
+  {
+    "name": "CURATOR",
+    "name_ko": "학예사",
+    "cost": 9,
+    "stat_modifiers": { "health": -1, "skill": 2 },
+    "innate_abilities": [],
+    "innate_spells": [],
+    "spells": null,
+    "skills": [
+      { "name": "LOREMASTER", "name_ko": "전승의 대가", "category": "Townsfolk", "category_ko": "주민", "default_level": 0, "max_level": 3 },
+      { "name": "HERBALISM", "name_ko": "약초학", "category": "Townsfolk", "category_ko": "주민", "default_level": 0, "max_level": 2 },
+      { "name": "UNLIKELY HERO", "name_ko": "의외의 영웅", "category": "Townsfolk", "category_ko": "주민", "default_level": 0, "max_level": 3 },
+      { "name": "SMITHING", "name_ko": "대장장이 기술", "category": "Townsfolk", "category_ko": "주민", "default_level": 0, "max_level": 3 },
+      { "name": "DUCK FOR COVER", "name_ko": "엄폐 숙이기", "category": "Stealth", "category_ko": "은신", "default_level": 0, "max_level": 3 },
+      { "name": "TACTICAL GIFT", "name_ko": "전술적 재능", "category": "Support", "category_ko": "지원", "default_level": 0, "max_level": 1 },
+      { "name": "BARTER", "name_ko": "흥정", "category": "Support", "category_ko": "지원", "default_level": 0, "max_level": 3 },
+      { "name": "TRACKING", "name_ko": "추적", "category": "Survival", "category_ko": "생존", "default_level": 0, "max_level": 1 },
+      { "name": "NATURAL REMEDIES", "name_ko": "자연 치유법", "category": "Survival", "category_ko": "생존", "default_level": 0, "max_level": 3 },
+      { "name": "MALACYTE MASTERY", "name_ko": "말라사이트 숙련", "category": "Magic", "category_ko": "마법", "default_level": 0, "max_level": 2 }
+    ]
+  },
+  {
+    "name": "EUDAEMON",
+    "name_ko": "유다이몬",
+    "cost": 16,
+    "stat_modifiers": {},
+    "innate_abilities": [],
+    "innate_spells": [],
+    "spells": { "max": 12, "max_rank": 3, "ranks": [3, 4, 5] },
+    "skills": [
+      { "name": "MALACYTE MASTERY", "name_ko": "말라사이트 숙련", "category": "Magic", "category_ko": "마법", "default_level": 0, "max_level": 3 },
+      { "name": "IMPERVIOUS", "name_ko": "불굴", "category": "Endurance", "category_ko": "인내", "default_level": 0, "max_level": 3 },
+      { "name": "INSPIRING", "name_ko": "고무", "category": "Support", "category_ko": "지원", "default_level": 0, "max_level": 3 },
+      { "name": "FORTIFIED MIND", "name_ko": "강인한 정신", "category": "Magic", "category_ko": "마법", "default_level": 0, "max_level": 3 },
+      { "name": "REFLEXES", "name_ko": "반사 신경", "category": "Agility", "category_ko": "민첩", "default_level": 0, "max_level": 3 },
+      { "name": "ONSLAUGHT", "name_ko": "맹공", "category": "Endurance", "category_ko": "인내", "default_level": 0, "max_level": 3 }
+    ]
+  },
+  {
+    "name": "GUARDIAN",
+    "name_ko": "수호자",
+    "cost": 7,
+    "stat_modifiers": { "health": 1 },
+    "innate_abilities": [],
+    "innate_spells": [],
+    "spells": null,
+    "skills": [
+      { "name": "ONSLAUGHT", "name_ko": "맹공", "category": "Endurance", "category_ko": "인내", "default_level": 0, "max_level": 3 },
+      { "name": "QUICK RECOVERY", "name_ko": "빠른 회복", "category": "Endurance", "category_ko": "인내", "default_level": 0, "max_level": 3 },
+      { "name": "STEADY", "name_ko": "부동", "category": "Endurance", "category_ko": "인내", "default_level": 0, "max_level": 3 },
+      { "name": "IMPERVIOUS", "name_ko": "불굴", "category": "Endurance", "category_ko": "인내", "default_level": 0, "max_level": 3 },
+      { "name": "WEAPONS MASTER", "name_ko": "무기 달인", "category": "Melee", "category_ko": "근접", "default_level": 0, "max_level": 3 },
+      { "name": "FRENZY", "name_ko": "광분", "category": "Melee", "category_ko": "근접", "default_level": 0, "max_level": 2 },
+      { "name": "BRUTAL ASSAULT", "name_ko": "잔혹한 맹습", "category": "Melee", "category_ko": "근접", "default_level": 0, "max_level": 3 },
+      { "name": "READY FOR ANYTHING", "name_ko": "만반의 준비", "category": "Survival", "category_ko": "생존", "default_level": 0, "max_level": 2 }
+    ]
+  },
+  {
+    "name": "MAGUS",
+    "name_ko": "마구스",
+    "cost": 14,
+    "stat_modifiers": {},
+    "innate_abilities": [],
+    "innate_spells": [],
+    "spells": { "max": 8, "max_rank": 3, "ranks": [2, 3, 3] },
+    "skills": [
+      { "name": "QUICK RECOVERY", "name_ko": "빠른 회복", "category": "Endurance", "category_ko": "인내", "default_level": 0, "max_level": 3 },
+      { "name": "POWER MANIPULATION", "name_ko": "마력 조작", "category": "Magic", "category_ko": "마법", "default_level": 0, "max_level": 3 },
+      { "name": "REFLEXES", "name_ko": "반사 신경", "category": "Agility", "category_ko": "민첩", "default_level": 0, "max_level": 2 },
+      { "name": "INTIMIDATING", "name_ko": "위협", "category": "Support", "category_ko": "지원", "default_level": 0, "max_level": 3 },
+      { "name": "FORTIFIED MIND", "name_ko": "강인한 정신", "category": "Magic", "category_ko": "마법", "default_level": 0, "max_level": 3 },
+      { "name": "READY FOR ANYTHING", "name_ko": "만반의 준비", "category": "Survival", "category_ko": "생존", "default_level": 0, "max_level": 3 },
+      { "name": "FRENZY", "name_ko": "광분", "category": "Melee", "category_ko": "근접", "default_level": 0, "max_level": 3 }
+    ]
+  },
+  {
+    "name": "MARKSMAN",
+    "name_ko": "명사수",
+    "cost": 6,
+    "stat_modifiers": {},
+    "innate_abilities": [
+      { "name": "Hawkeye", "name_ko": "매의 눈" }
+    ],
+    "innate_spells": [],
+    "spells": null,
+    "skills": [
+      { "name": "TRICK SHOT", "name_ko": "묘기 사격", "category": "Ranged", "category_ko": "원거리", "default_level": 0, "max_level": 3 },
+      { "name": "RANGED EXPERT", "name_ko": "원거리 전문가", "category": "Ranged", "category_ko": "원거리", "default_level": 0, "max_level": 3 },
+      { "name": "COUNTER SHOT", "name_ko": "대응 사격", "category": "Ranged", "category_ko": "원거리", "default_level": 0, "max_level": 3 },
+      { "name": "BULLSEYE", "name_ko": "명중", "category": "Ranged", "category_ko": "원거리", "default_level": 0, "max_level": 3 },
+      { "name": "AMBUSH", "name_ko": "매복", "category": "Stealth", "category_ko": "은신", "default_level": 0, "max_level": 3 },
+      { "name": "DUCK FOR COVER", "name_ko": "엄폐 숙이기", "category": "Stealth", "category_ko": "은신", "default_level": 0, "max_level": 3 },
+      { "name": "FLEET OF FOOT", "name_ko": "빠른 발", "category": "Agility", "category_ko": "민첩", "default_level": 0, "max_level": 2 },
+      { "name": "REFLEXES", "name_ko": "반사 신경", "category": "Agility", "category_ko": "민첩", "default_level": 0, "max_level": 2 }
+    ]
+  },
+  {
+    "name": "PALADIN",
+    "name_ko": "성기사",
+    "cost": 12,
+    "stat_modifiers": {},
+    "innate_abilities": [],
+    "innate_spells": [],
+    "spells": { "max": 8, "max_rank": 3, "ranks": [2, 3, 3] },
+    "skills": [
+      { "name": "INSPIRING", "name_ko": "고무", "category": "Support", "category_ko": "지원", "default_level": 0, "max_level": 3 },
+      { "name": "BARTER", "name_ko": "흥정", "category": "Support", "category_ko": "지원", "default_level": 0, "max_level": 3 },
+      { "name": "STEADY", "name_ko": "부동", "category": "Endurance", "category_ko": "인내", "default_level": 0, "max_level": 3 },
+      { "name": "IMPERVIOUS", "name_ko": "불굴", "category": "Endurance", "category_ko": "인내", "default_level": 0, "max_level": 3 },
+      { "name": "WEAPONS MASTER", "name_ko": "무기 달인", "category": "Melee", "category_ko": "근접", "default_level": 0, "max_level": 3 },
+      { "name": "DISARM", "name_ko": "무장 해제", "category": "Melee", "category_ko": "근접", "default_level": 0, "max_level": 3 },
+      { "name": "PERSUASION", "name_ko": "설득", "category": "Cunning", "category_ko": "교활", "default_level": 0, "max_level": 2 }
+    ]
+  },
+  {
+    "name": "PRYMORIST",
+    "name_ko": "프라이모리스트",
+    "cost": 16,
+    "stat_modifiers": {},
+    "innate_abilities": [],
+    "innate_spells": [],
+    "spells": { "max": 12, "max_rank": 3, "ranks": [3, 4, 5] },
+    "skills": [
+      { "name": "POWER MANIPULATION", "name_ko": "마력 조작", "category": "Magic", "category_ko": "마법", "default_level": 0, "max_level": 3 },
+      { "name": "MALACYTE MASTERY", "name_ko": "말라사이트 숙련", "category": "Magic", "category_ko": "마법", "default_level": 0, "max_level": 3 },
+      { "name": "HARD TO HIT", "name_ko": "맞히기 어려움", "category": "Stealth", "category_ko": "은신", "default_level": 0, "max_level": 3 },
+      { "name": "FORTIFIED MIND", "name_ko": "강인한 정신", "category": "Magic", "category_ko": "마법", "default_level": 0, "max_level": 3 },
+      { "name": "NATURAL REMEDIES", "name_ko": "자연 치유법", "category": "Survival", "category_ko": "생존", "default_level": 0, "max_level": 3 },
+      { "name": "COUNTER SHOT", "name_ko": "대응 사격", "category": "Ranged", "category_ko": "원거리", "default_level": 0, "max_level": 3 }
+    ]
+  },
+  {
+    "name": "RAMBLER",
+    "name_ko": "방랑자",
+    "cost": 11,
+    "stat_modifiers": {},
+    "innate_abilities": [
+      { "name": "Immunity: Entangling", "name_ko": "얽힘 면역" }
+    ],
+    "innate_spells": [
+      { "name": "RECOVER", "name_ko": "회복", "school": "Elemental", "school_ko": "원소" },
+      { "name": "DETECT", "name_ko": "탐지", "school": "Nature", "school_ko": "자연" }
+    ],
+    "spells": null,
+    "skills": [
+      { "name": "HERBALISM", "name_ko": "약초학", "category": "Townsfolk", "category_ko": "주민", "default_level": 0, "max_level": 3 },
+      { "name": "TRACKING", "name_ko": "추적", "category": "Survival", "category_ko": "생존", "default_level": 0, "max_level": 3 },
+      { "name": "FLEET OF FOOT", "name_ko": "빠른 발", "category": "Agility", "category_ko": "민첩", "default_level": 0, "max_level": 3 },
+      { "name": "QUICK RECOVERY", "name_ko": "빠른 회복", "category": "Endurance", "category_ko": "인내", "default_level": 0, "max_level": 3 },
+      { "name": "TRICKS OF THE TRADE", "name_ko": "직업의 비결", "category": "Cunning", "category_ko": "교활", "default_level": 0, "max_level": 2 },
+      { "name": "HARD TO HIT", "name_ko": "맞히기 어려움", "category": "Stealth", "category_ko": "은신", "default_level": 0, "max_level": 3 },
+      { "name": "ONE WITH NATURE", "name_ko": "자연과의 일체", "category": "Survival", "category_ko": "생존", "default_level": 0, "max_level": 1 }
+    ]
+  },
+  {
+    "name": "RANGER",
+    "name_ko": "레인저",
+    "cost": 9,
+    "stat_modifiers": {},
+    "innate_abilities": [
+      { "name": "Defensive Re-roll", "name_ko": "방어 재굴림" }
+    ],
+    "innate_spells": [],
+    "spells": null,
+    "skills": [
+      { "name": "AMBUSH", "name_ko": "매복", "category": "Stealth", "category_ko": "은신", "default_level": 0, "max_level": 3 },
+      { "name": "CAMOUFLAGE", "name_ko": "위장", "category": "Stealth", "category_ko": "은신", "default_level": 0, "max_level": 3 },
+      { "name": "TRACKING", "name_ko": "추적", "category": "Survival", "category_ko": "생존", "default_level": 0, "max_level": 3 },
+      { "name": "RANGED EXPERT", "name_ko": "원거리 전문가", "category": "Ranged", "category_ko": "원거리", "default_level": 0, "max_level": 3 },
+      { "name": "REFLEXES", "name_ko": "반사 신경", "category": "Agility", "category_ko": "민첩", "default_level": 0, "max_level": 3 },
+      { "name": "QUICK RECOVERY", "name_ko": "빠른 회복", "category": "Endurance", "category_ko": "인내", "default_level": 0, "max_level": 3 },
+      { "name": "ONE WITH NATURE", "name_ko": "자연과의 일체", "category": "Survival", "category_ko": "생존", "default_level": 0, "max_level": 1 },
+      { "name": "READY FOR ANYTHING", "name_ko": "만반의 준비", "category": "Survival", "category_ko": "생존", "default_level": 0, "max_level": 3 }
+    ]
+  },
+  {
+    "name": "ROGUE",
+    "name_ko": "도적",
+    "cost": 5,
+    "stat_modifiers": {},
+    "innate_abilities": [],
+    "innate_spells": [
+      { "name": "OPEN DOOR", "name_ko": "문 열기", "school": "Nature", "school_ko": "자연" }
+    ],
+    "spells": null,
+    "skills": [
+      { "name": "LIGHT FINGERS", "name_ko": "날랜 손놀림", "category": "Cunning", "category_ko": "교활", "default_level": 0, "max_level": 3 },
+      { "name": "REFLEXES", "name_ko": "반사 신경", "category": "Agility", "category_ko": "민첩", "default_level": 0, "max_level": 3 },
+      { "name": "TRICKS OF THE TRADE", "name_ko": "직업의 비결", "category": "Cunning", "category_ko": "교활", "default_level": 0, "max_level": 3 },
+      { "name": "DISTRACTION", "name_ko": "주의 분산", "category": "Cunning", "category_ko": "교활", "default_level": 0, "max_level": 3 },
+      { "name": "PERSUASION", "name_ko": "설득", "category": "Cunning", "category_ko": "교활", "default_level": 0, "max_level": 3 },
+      { "name": "CAMOUFLAGE", "name_ko": "위장", "category": "Stealth", "category_ko": "은신", "default_level": 0, "max_level": 3 },
+      { "name": "DUCK FOR COVER", "name_ko": "엄폐 숙이기", "category": "Stealth", "category_ko": "은신", "default_level": 0, "max_level": 3 },
+      { "name": "TRACKING", "name_ko": "추적", "category": "Survival", "category_ko": "생존", "default_level": 0, "max_level": 3 }
+    ]
+  },
+  {
+    "name": "ROOK",
+    "name_ko": "룩",
+    "cost": 16,
+    "stat_modifiers": {},
+    "innate_abilities": [],
+    "innate_spells": [],
+    "spells": { "max": 12, "max_rank": 3, "ranks": [3, 4, 5] },
+    "skills": [
+      { "name": "POWER MANIPULATION", "name_ko": "마력 조작", "category": "Magic", "category_ko": "마법", "default_level": 0, "max_level": 3 },
+      { "name": "MALACYTE MASTERY", "name_ko": "말라사이트 숙련", "category": "Magic", "category_ko": "마법", "default_level": 0, "max_level": 3 },
+      { "name": "DISTRACTION", "name_ko": "주의 분산", "category": "Cunning", "category_ko": "교활", "default_level": 0, "max_level": 3 },
+      { "name": "PERSUASION", "name_ko": "설득", "category": "Cunning", "category_ko": "교활", "default_level": 0, "max_level": 3 },
+      { "name": "BARTER", "name_ko": "흥정", "category": "Support", "category_ko": "지원", "default_level": 0, "max_level": 3 },
+      { "name": "DUCK FOR COVER", "name_ko": "엄폐 숙이기", "category": "Stealth", "category_ko": "은신", "default_level": 0, "max_level": 3 }
+    ]
+  },
+  {
+    "name": "SCAVENGER",
+    "name_ko": "스캐빈저",
+    "cost": 9,
+    "stat_modifiers": {},
+    "innate_abilities": [
+      { "name": "Fast 1", "name_ko": "신속 1", "value": 1 }
+    ],
+    "innate_spells": [],
+    "spells": null,
+    "skills": [
+      { "name": "ACROBATICS", "name_ko": "곡예", "category": "Agility", "category_ko": "민첩", "default_level": 0, "max_level": 3 },
+      { "name": "FLEET OF FOOT", "name_ko": "빠른 발", "category": "Agility", "category_ko": "민첩", "default_level": 0, "max_level": 3 },
+      { "name": "COMBAT ARTS", "name_ko": "전투 기술", "category": "Agility", "category_ko": "민첩", "default_level": 0, "max_level": 2 },
+      { "name": "TRICKS OF THE TRADE", "name_ko": "직업의 비결", "category": "Cunning", "category_ko": "교활", "default_level": 0, "max_level": 3 },
+      { "name": "LIGHT FINGERS", "name_ko": "날랜 손놀림", "category": "Cunning", "category_ko": "교활", "default_level": 0, "max_level": 3 },
+      { "name": "HARD TO HIT", "name_ko": "맞히기 어려움", "category": "Stealth", "category_ko": "은신", "default_level": 0, "max_level": 3 },
+      { "name": "BARTER", "name_ko": "흥정", "category": "Support", "category_ko": "지원", "default_level": 0, "max_level": 3 },
+      { "name": "READY FOR ANYTHING", "name_ko": "만반의 준비", "category": "Survival", "category_ko": "생존", "default_level": 0, "max_level": 2 }
+    ]
+  },
+  {
+    "name": "STRATEGIST",
+    "name_ko": "전략가",
+    "cost": 20,
+    "stat_modifiers": { "xp": 3 },
+    "innate_abilities": [],
+    "innate_spells": [
+      { "name": "FORESIGHT", "name_ko": "예지", "school": "Elemental", "school_ko": "원소" },
+      { "name": "REMOTE RESISTANCE", "name_ko": "원격 저항", "school": "Vicarious", "school_ko": "대리·조종" }
+    ],
+    "spells": null,
+    "skills": [
+      { "name": "TACTICAL GIFT", "name_ko": "전술적 재능", "category": "Support", "category_ko": "지원", "default_level": 0, "max_level": 3 },
+      { "name": "BOMBAST", "name_ko": "허풍", "category": "Townsfolk", "category_ko": "주민", "default_level": 0, "max_level": 3 },
+      { "name": "TRAINING", "name_ko": "훈련", "category": "Support", "category_ko": "지원", "default_level": 0, "max_level": 3 },
+      { "name": "READY FOR ANYTHING", "name_ko": "만반의 준비", "category": "Survival", "category_ko": "생존", "default_level": 0, "max_level": 3 },
+      { "name": "RANGED EXPERT", "name_ko": "원거리 전문가", "category": "Ranged", "category_ko": "원거리", "default_level": 0, "max_level": 3 },
+      { "name": "COUNTER SHOT", "name_ko": "대응 사격", "category": "Ranged", "category_ko": "원거리", "default_level": 0, "max_level": 3 },
+      { "name": "DISTRACTION", "name_ko": "주의 분산", "category": "Cunning", "category_ko": "교활", "default_level": 0, "max_level": 3 }
+    ]
+  },
+  {
+    "name": "SWINDLER",
+    "name_ko": "사기꾼",
+    "cost": 11,
+    "stat_modifiers": {},
+    "innate_abilities": [
+      { "name": "Plunderer", "name_ko": "약탈자" }
+    ],
+    "innate_spells": [
+      { "name": "ILLUSION", "name_ko": "환영", "school": "Vicarious", "school_ko": "대리·조종" }
+    ],
+    "spells": null,
+    "skills": [
+      { "name": "BOMBAST", "name_ko": "허풍", "category": "Townsfolk", "category_ko": "주민", "default_level": 0, "max_level": 3 },
+      { "name": "DISARM", "name_ko": "무장 해제", "category": "Melee", "category_ko": "근접", "default_level": 0, "max_level": 3 },
+      { "name": "LIGHT FINGERS", "name_ko": "날랜 손놀림", "category": "Cunning", "category_ko": "교활", "default_level": 0, "max_level": 3 },
+      { "name": "DISTRACTION", "name_ko": "주의 분산", "category": "Cunning", "category_ko": "교활", "default_level": 0, "max_level": 3 },
+      { "name": "REFLEXES", "name_ko": "반사 신경", "category": "Agility", "category_ko": "민첩", "default_level": 0, "max_level": 3 },
+      { "name": "BULLSEYE", "name_ko": "명중", "category": "Ranged", "category_ko": "원거리", "default_level": 0, "max_level": 2 },
+      { "name": "TRICK SHOT", "name_ko": "묘기 사격", "category": "Ranged", "category_ko": "원거리", "default_level": 0, "max_level": 2 },
+      { "name": "ENTERTAINER", "name_ko": "엔터테이너", "category": "Townsfolk", "category_ko": "주민", "default_level": 0, "max_level": 1 }
+    ]
+  }
+]

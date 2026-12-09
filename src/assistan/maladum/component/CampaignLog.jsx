@@ -8,21 +8,89 @@ import { CHARACTERS, CLASSES, SCENARIOS, CAMPAIGNS } from "../resource/dataSet/c
 import { SCENARIO_DETAILS } from "../resource/dataSet/scenarioDetails";
 import { createInitialCampaignLog } from "../resource/dataSet/campaignLogSchema";
 import characterSheetsData from "../resource/dataSet/characterSheets.json";
+import classSheetsData from "../resource/dataSet/classSheets.json";
 import CampaignLogTracker from "./CampaignLogTracker";
 
-// 캐릭터 시트 조회 (id "greet" → sheet { name: "GREET", ... })
+// 캐릭터 시트 조회
 const CHARACTER_SHEETS = characterSheetsData.reduce((acc, s) => {
     acc[s.name.toLowerCase()] = s;
     return acc;
 }, {});
+const CLASS_SHEETS = classSheetsData.reduce((acc, s) => {
+    acc[s.name.toLowerCase()] = s;
+    return acc;
+}, {});
 const getCharacterSheet = (charId) => charId ? CHARACTER_SHEETS[charId] : null;
+const getClassSheet     = (classId) => classId ? CLASS_SHEETS[classId] : null;
+
+// 스탯 max 계산 (클래스 모디파이어 반영. xp는 current 보너스라 max 불변)
+const effMax = (sheet, classSheet, stat) => {
+    if (!sheet) return 0;
+    const base = sheet[stat === "hp" ? "health" : stat]?.max ?? 0;
+    const mod = classSheet?.stat_modifiers?.[stat === "hp" ? "health" : stat] || 0;
+    return Math.max(0, base + mod);
+};
+
+// 현재 랭크 (1-indexed). ranks=[5,5,4], xp=7 → rank 2 (첫 줄 완성 + 두 번째 줄 진행 중)
+const currentRank = (xp, ranks) => {
+    if (!ranks || ranks.length === 0) return 1;
+    let remaining = xp;
+    for (let i = 0; i < ranks.length; i++) {
+        if (remaining < ranks[i]) return i + 1;
+        remaining -= ranks[i];
+    }
+    return ranks.length; // 모두 완성 시 최대 랭크
+};
+
+// 초기 캐릭터 고유 스킬 레벨
+const initCharSkillLevels = (sheet) => {
+    const out = {};
+    (sheet?.special_skills || []).forEach(s => {
+        if (s.type === "skill" || s.type === "spell") {
+            out[s.name] = s.level ?? 1;
+        }
+    });
+    return out;
+};
+
+// 초기 클래스 스킬 레벨 (default_level 반영)
+const initClassSkillLevels = (classSheet) => {
+    const out = {};
+    (classSheet?.skills || []).forEach(s => {
+        out[s.name] = s.default_level ?? 0;
+    });
+    return out;
+};
+
+// 멤버 상태 초기화 (캐릭터만, 클래스 미선택)
 const initMemberState = (sheet) => sheet ? {
     hp:      sheet.health.default,
     skill:   sheet.skill.default,
     magic:   sheet.magic.default,
     actions: sheet.actions.default,
     xp:      sheet.xp.default,
+    spells:  0,
+    charSkillLevels:  initCharSkillLevels(sheet),
+    classSkillLevels: {},
+    classBonusApplied: false,
 } : null;
+
+// 클래스 선택/변경 시 상태 조정 (xp 보너스 1회 + classSkillLevels 초기화)
+const applyClassToState = (state, classSheet, alreadyAppliedClass) => {
+    if (!state) return state;
+    const mods = classSheet?.stat_modifiers || {};
+    let nextXp = state.xp;
+    // 같은 클래스 유지 시 보너스 재적용 금지, 다른 클래스로 바뀌면 다시 적용
+    if (classSheet && !alreadyAppliedClass) {
+        nextXp = state.xp + (mods.xp || 0);
+    }
+    return {
+        ...state,
+        xp: nextXp,
+        classSkillLevels: initClassSkillLevels(classSheet),
+        classBonusApplied: !!classSheet,
+    };
+};
 
 const STORAGE_KEY = "maladum-campaign-log-v1";
 
@@ -272,7 +340,18 @@ function StepParty({ mode, playerCount, budget, setBudget, party, setParty, spen
         setParty(prev => prev.filter((_, i) => i !== idx));
     };
     const updateMember = (idx, patch) => {
-        setParty(prev => prev.map((m, i) => i === idx ? { ...m, ...patch } : m));
+        setParty(prev => prev.map((m, i) => {
+            if (i !== idx) return m;
+            // 클래스 변경 시 state 동기화 (xp 보너스 + classSkillLevels 초기화)
+            if ("classId" in patch && patch.classId !== m.classId) {
+                const sheet = getCharacterSheet(m.charId);
+                const classSheet = getClassSheet(patch.classId);
+                const baseState = m.state || initMemberState(sheet);
+                const nextState = applyClassToState(baseState, classSheet, m.state?.classBonusApplied && m.classId === patch.classId);
+                return { ...m, ...patch, state: nextState };
+            }
+            return { ...m, ...patch };
+        }));
     };
 
     return (
@@ -1086,6 +1165,56 @@ function XpTrack({ current, ranks, onInc, onDec, max }) {
 }
 
 // ---------- 시작 스킬/능력 리스트 ----------
+// ---------- 주문 슬롯 트랙 (시전자 전용) ----------
+function SpellSlotTrack({ current, ranks, onInc, onDec, max }) {
+    let filled = current;
+    const rows = ranks.map((len, rankIdx) => {
+        const rowFilled = Math.min(filled, len);
+        filled -= rowFilled;
+        const cells = [];
+        for (let i = 0; i < len; i++) {
+            cells.push(
+                <span
+                    key={i}
+                    className={`inline-block w-3 h-3 rounded-full ring-1 ${
+                        i < rowFilled
+                            ? "bg-fuchsia-400 ring-fuchsia-300/80"
+                            : "bg-slate-800 ring-slate-600/50"
+                    }`}
+                />
+            );
+        }
+        const isComplete = rowFilled === len;
+        const isCurrent  = rowFilled > 0 && !isComplete;
+        return (
+            <div key={rankIdx} className={`flex items-center gap-1.5 ${isComplete ? "opacity-50" : ""}`}>
+                <span className={`text-[10px] font-mono w-10 shrink-0 ${isCurrent ? "text-fuchsia-300 font-bold" : "text-slate-500"}`}>Rank {rankIdx + 1}</span>
+                <div className="flex items-center gap-0.5">{cells}</div>
+                {isComplete && <Check className="w-3 h-3 text-emerald-400" />}
+            </div>
+        );
+    });
+    return (
+        <div className="flex flex-col gap-1">
+            <div className="flex items-center justify-between mb-1">
+                <span className="text-[10px] font-bold tracking-widest uppercase text-fuchsia-300/80">주문 슬롯</span>
+                <div className="flex items-center gap-2">
+                    <span className="text-[10px] text-slate-500 tabular-nums">{current}/{max}</span>
+                    <div className="flex items-center gap-0.5">
+                        <button type="button" onClick={onDec} disabled={current <= 0} className="inline-flex items-center justify-center w-5 h-5 rounded bg-white/[0.04] ring-1 ring-white/10 text-slate-300 hover:bg-white/[0.1] disabled:opacity-30">
+                            <Minus className="w-3 h-3" />
+                        </button>
+                        <button type="button" onClick={onInc} disabled={current >= max} className="inline-flex items-center justify-center w-5 h-5 rounded bg-white/[0.04] ring-1 ring-white/10 text-slate-300 hover:bg-white/[0.1] disabled:opacity-30">
+                            <Plus className="w-3 h-3" />
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {rows}
+        </div>
+    );
+}
+
 function SpecialSkillsList({ skills }) {
     if (!skills || skills.length === 0) {
         return <div className="text-[11px] text-slate-500 italic">시작 스킬 없음</div>;
@@ -1127,6 +1256,92 @@ function SpecialSkillsList({ skills }) {
     );
 }
 
+// ---------- 클래스 능력 섹션 (innate_abilities + innate_spells) ----------
+function ClassAbilities({ classSheet }) {
+    if (!classSheet) return null;
+    const abilities = classSheet.innate_abilities || [];
+    const innateSpells = classSheet.innate_spells || [];
+    if (abilities.length === 0 && innateSpells.length === 0) return null;
+    return (
+        <div>
+            <div className="text-[10px] font-bold tracking-widest uppercase text-rose-300/80 mb-1.5">직업 능력</div>
+            <div className="flex flex-col gap-1">
+                {abilities.map((a, i) => (
+                    <div key={`a${i}`} className="flex items-center gap-2 rounded-lg bg-rose-500/10 ring-1 ring-rose-400/20 px-2 py-1">
+                        <span className="text-[9px] font-bold uppercase tracking-wider text-rose-200 opacity-70">능력</span>
+                        <span className="text-xs font-semibold text-rose-100">{a.name_ko}</span>
+                        <span className="text-[10px] text-slate-500">({a.name})</span>
+                    </div>
+                ))}
+                {innateSpells.map((s, i) => (
+                    <div key={`s${i}`} className="flex items-center gap-2 rounded-lg bg-fuchsia-500/10 ring-1 ring-fuchsia-400/20 px-2 py-1">
+                        <span className="text-[9px] font-bold uppercase tracking-wider text-fuchsia-200 opacity-70">내재 주문</span>
+                        <span className="text-xs font-semibold text-fuchsia-100">{s.name_ko}</span>
+                        <span className="text-[10px] text-slate-500">({s.name})</span>
+                        {s.school_ko && <span className="text-[10px] text-slate-500 ml-auto">{s.school_ko}</span>}
+                    </div>
+                ))}
+            </div>
+        </div>
+    );
+}
+
+// ---------- 스킬 투자 트리 ----------
+function SkillTree({ title, skills, levels, origin, rank, onInvest }) {
+    if (!skills || skills.length === 0) return null;
+    return (
+        <div>
+            <div className="text-[10px] font-bold tracking-widest uppercase text-slate-400 mb-1.5">{title}</div>
+            <div className="flex flex-col gap-1">
+                {skills.map((s, i) => {
+                    const cur = levels[s.name] || 0;
+                    const dots = [];
+                    for (let lv = 1; lv <= s.max_level; lv++) {
+                        const invested = lv <= cur;
+                        const canInvest = !invested && lv === cur + 1 && lv <= rank;
+                        const canUninvest = lv === cur && cur > (origin === "char" ? (s.level || 1) : (s.default_level || 0));
+                        dots.push(
+                            <button
+                                key={lv}
+                                type="button"
+                                disabled={!canInvest && !canUninvest}
+                                onClick={() => {
+                                    if (canInvest) onInvest(origin, s.name, +1);
+                                    else if (canUninvest) onInvest(origin, s.name, -1);
+                                }}
+                                title={
+                                    invested
+                                        ? (canUninvest ? `Lv ${lv} 해제` : `Lv ${lv} (고정)`)
+                                        : (canInvest
+                                            ? `Lv ${lv} 투자 (현재 랭크 ${rank})`
+                                            : `랭크 ${lv} 이상 필요 (현재 ${rank})`)
+                                }
+                                className={`inline-block w-3.5 h-3.5 rounded-sm ring-1 transition ${
+                                    invested
+                                        ? "bg-rose-400 ring-rose-300/80 shadow-sm shadow-rose-500/40 hover:ring-rose-200"
+                                        : canInvest
+                                            ? "bg-slate-800 ring-rose-400/40 hover:bg-rose-500/30 cursor-pointer"
+                                            : "bg-slate-800 ring-slate-700/50 cursor-not-allowed"
+                                }`}
+                            />
+                        );
+                    }
+                    return (
+                        <div key={i} className="flex items-center gap-2 text-[11px]">
+                            <span className="text-slate-200 font-semibold truncate flex-1 min-w-0">
+                                {s.name_ko}
+                                <span className="text-slate-500 font-normal ml-1">({s.category_ko || s.name})</span>
+                            </span>
+                            <div className="flex items-center gap-0.5 shrink-0">{dots}</div>
+                            <span className="text-[10px] text-slate-500 tabular-nums w-10 text-right">Lv {cur}/{s.max_level}</span>
+                        </div>
+                    );
+                })}
+            </div>
+        </div>
+    );
+}
+
 // ---------- Play 탭: 파티원 목록 ----------
 function PartyRosterTab({ party, setParty }) {
     if (party.length === 0) {
@@ -1148,11 +1363,25 @@ function PartyRosterTab({ party, setParty }) {
         }));
     };
 
+    const investSkillLevel = (idx, origin, skillName, delta) => {
+        setParty(prev => prev.map((m, i) => {
+            if (i !== idx) return m;
+            const sheet = getCharacterSheet(m.charId);
+            const curState = m.state || initMemberState(sheet) || {};
+            const key = origin === "char" ? "charSkillLevels" : "classSkillLevels";
+            const levels = { ...(curState[key] || {}) };
+            levels[skillName] = Math.max(0, (levels[skillName] || 0) + delta);
+            return { ...m, state: { ...curState, [key]: levels } };
+        }));
+    };
+
     const resetMemberState = (idx) => {
         setParty(prev => prev.map((m, i) => {
             if (i !== idx) return m;
             const sheet = getCharacterSheet(m.charId);
-            return { ...m, state: initMemberState(sheet) };
+            const classSheet = getClassSheet(m.classId);
+            const baseState = initMemberState(sheet);
+            return { ...m, state: applyClassToState(baseState, classSheet, false) };
         }));
     };
 
@@ -1162,8 +1391,15 @@ function PartyRosterTab({ party, setParty }) {
                 const c = CHARACTERS.find(x => x.id === m.charId);
                 const cl = CLASSES.find(x => x.id === m.classId);
                 const sheet = getCharacterSheet(m.charId);
+                const classSheet = getClassSheet(m.classId);
                 const state = m.state || initMemberState(sheet) || {};
                 const itemsTotal = (m.items || []).reduce((s, it) => s + (it.cost || 0), 0);
+                const rank = sheet ? currentRank(state.xp || 0, sheet.xp.ranks) : 1;
+                const maxHp  = effMax(sheet, classSheet, "hp");
+                const maxSk  = effMax(sheet, classSheet, "skill");
+                const maxMg  = effMax(sheet, classSheet, "magic");
+                const maxAc  = effMax(sheet, classSheet, "actions");
+                const spellSlots = classSheet?.spells;
 
                 return (
                     <div key={i} className="rounded-2xl border border-rose-400/20 bg-white/[0.02] p-3 sm:p-4">
@@ -1223,10 +1459,22 @@ function PartyRosterTab({ party, setParty }) {
                         {/* 스탯 시트 */}
                         {sheet ? (
                             <div className="rounded-xl bg-slate-900/50 ring-1 ring-white/5 p-3 flex flex-col gap-2">
-                                <PegRow label="HP"      labelColor="text-rose-300"   current={state.hp}      max={sheet.health.max}  onInc={() => updateMemberState(i, "hp", +1, sheet.health.max)}   onDec={() => updateMemberState(i, "hp", -1, sheet.health.max)} />
-                                <PegRow label="SKILL"   labelColor="text-sky-300"    current={state.skill}   max={sheet.skill.max}   onInc={() => updateMemberState(i, "skill", +1, sheet.skill.max)} onDec={() => updateMemberState(i, "skill", -1, sheet.skill.max)} />
-                                <PegRow label="MAGIC"   labelColor="text-fuchsia-300" current={state.magic} max={sheet.magic.max}   onInc={() => updateMemberState(i, "magic", +1, sheet.magic.max)} onDec={() => updateMemberState(i, "magic", -1, sheet.magic.max)} />
-                                <PegRow label="ACT"     labelColor="text-emerald-300" current={state.actions} max={sheet.actions.max} onInc={() => updateMemberState(i, "actions", +1, sheet.actions.max)} onDec={() => updateMemberState(i, "actions", -1, sheet.actions.max)} />
+                                {/* 랭크 배지 */}
+                                <div className="flex items-center justify-between mb-1">
+                                    <div className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500/30 to-rose-500/20 px-3 py-0.5 ring-1 ring-amber-400/30">
+                                        <span className="text-[9px] font-bold uppercase tracking-widest text-amber-200/90">현재 랭크</span>
+                                        <span className="text-sm font-black text-amber-100 tabular-nums">{rank}</span>
+                                        <span className="text-[10px] text-amber-200/70">/ {sheet.xp.max_rank}</span>
+                                    </div>
+                                    {classSheet?.stat_modifiers?.xp > 0 && (
+                                        <span className="text-[10px] text-emerald-300" title="클래스 보너스 XP (영입 시 적용)">+{classSheet.stat_modifiers.xp} XP (직업)</span>
+                                    )}
+                                </div>
+
+                                <PegRow label="HP"    labelColor="text-rose-300"    current={state.hp}      max={maxHp} onInc={() => updateMemberState(i, "hp",      +1, maxHp)} onDec={() => updateMemberState(i, "hp",      -1, maxHp)} />
+                                <PegRow label="SKILL" labelColor="text-sky-300"     current={state.skill}   max={maxSk} onInc={() => updateMemberState(i, "skill",   +1, maxSk)} onDec={() => updateMemberState(i, "skill",   -1, maxSk)} />
+                                <PegRow label="MAGIC" labelColor="text-fuchsia-300" current={state.magic}   max={maxMg} onInc={() => updateMemberState(i, "magic",   +1, maxMg)} onDec={() => updateMemberState(i, "magic",   -1, maxMg)} />
+                                <PegRow label="ACT"   labelColor="text-emerald-300" current={state.actions} max={maxAc} onInc={() => updateMemberState(i, "actions", +1, maxAc)} onDec={() => updateMemberState(i, "actions", -1, maxAc)} />
 
                                 <div className="h-px bg-white/5 my-1" />
 
@@ -1238,12 +1486,71 @@ function PartyRosterTab({ party, setParty }) {
                                     onDec={() => updateMemberState(i, "xp", -1, sheet.xp.max)}
                                 />
 
+                                {/* 주문 슬롯 트랙 (시전자 전용) */}
+                                {spellSlots && (
+                                    <>
+                                        <div className="h-px bg-white/5 my-1" />
+                                        <SpellSlotTrack
+                                            current={state.spells || 0}
+                                            max={spellSlots.max}
+                                            ranks={spellSlots.ranks}
+                                            onInc={() => updateMemberState(i, "spells", +1, spellSlots.max)}
+                                            onDec={() => updateMemberState(i, "spells", -1, spellSlots.max)}
+                                        />
+                                    </>
+                                )}
+
                                 <div className="h-px bg-white/5 my-1" />
 
                                 <div>
                                     <div className="text-[10px] font-bold tracking-widest uppercase text-slate-400 mb-1.5">시작 스킬 · 능력</div>
                                     <SpecialSkillsList skills={sheet.special_skills} />
                                 </div>
+
+                                {classSheet && (
+                                    <>
+                                        <div className="h-px bg-white/5 my-1" />
+                                        <ClassAbilities classSheet={classSheet} />
+                                    </>
+                                )}
+
+                                {/* 스킬 투자 트리 */}
+                                {(sheet.special_skills?.some(s => s.type === "skill" || s.type === "spell") || classSheet?.skills?.length > 0) && (
+                                    <>
+                                        <div className="h-px bg-white/5 my-1" />
+                                        <div className="text-[11px] text-slate-500 italic mb-1">
+                                            ⓘ 현재 랭크 <span className="text-amber-300 font-bold">{rank}</span> 이하만 투자 가능 · 클릭하여 +1 레벨
+                                        </div>
+                                        {sheet.special_skills?.filter(s => s.type === "skill" || s.type === "spell").length > 0 && (
+                                            <SkillTree
+                                                title="캐릭터 고유 스킬"
+                                                skills={sheet.special_skills.filter(s => s.type === "skill" || s.type === "spell").map(s => ({
+                                                    name: s.name,
+                                                    name_ko: s.name_ko,
+                                                    category_ko: s.category_ko || s.school_ko,
+                                                    max_level: s.max_level ?? (s.level ?? 1),
+                                                    level: s.level ?? 1,
+                                                }))}
+                                                levels={state.charSkillLevels || {}}
+                                                origin="char"
+                                                rank={rank}
+                                                onInvest={(origin, name, delta) => investSkillLevel(i, origin, name, delta)}
+                                            />
+                                        )}
+                                        {classSheet?.skills?.length > 0 && (
+                                            <div className={sheet.special_skills?.length > 0 ? "mt-2" : ""}>
+                                                <SkillTree
+                                                    title={`직업 스킬 (${classSheet.name_ko})`}
+                                                    skills={classSheet.skills}
+                                                    levels={state.classSkillLevels || {}}
+                                                    origin="class"
+                                                    rank={rank}
+                                                    onInvest={(origin, name, delta) => investSkillLevel(i, origin, name, delta)}
+                                                />
+                                            </div>
+                                        )}
+                                    </>
+                                )}
                             </div>
                         ) : (
                             <div className="rounded-lg bg-slate-500/5 ring-1 ring-slate-500/20 px-3 py-2 text-[11px] text-slate-500 italic">

@@ -22,25 +22,25 @@ export const CHARACTERS = [
     { id: "unger",    ko: "웅거",            en: "Unger",            race: "트레가", cost: 73, note: "거구 전선 압도",        expansion: "에일과 모험", image: `${CHA_IMG}/unger.jpg` },
 ];
 
-// 실제 보유 보드 17개 (classBoards.json 번호 순)
+// 실제 보유 보드 17개 (classBoards.json 번호 순, cost는 classSheets.json 기준)
 export const CLASSES = [
-    { id: "eudaemon",   ko: "유다이몬",       en: "Eudaemon",    cost: 11, family: "말라다르",    desc: "축복·치유",             image: `${CL_IMG}/eudaemon.jpg` },
-    { id: "prymorist",  ko: "프라이모리스트", en: "Prymorist",   cost: 12, family: "말라다르",    desc: "내재·감응·원소 마법",   image: `${CL_IMG}/prymorist.jpg` },
-    { id: "rook",       ko: "룩",             en: "Rook",        cost: 8,  family: "탐색·기동",   desc: "그림자·속임수",         image: `${CL_IMG}/rook.jpg` },
-    { id: "scavenger",  ko: "스캐빈저",       en: "Scavenger",   cost: 8,  family: "탐색",        desc: "수색·회수",             image: `${CL_IMG}/scavenger.jpg` },
+    { id: "eudaemon",   ko: "유다이몬",       en: "Eudaemon",    cost: 16, family: "말라다르",    desc: "축복·치유",             image: `${CL_IMG}/eudaemon.jpg` },
+    { id: "prymorist",  ko: "프라이모리스트", en: "Prymorist",   cost: 16, family: "말라다르",    desc: "내재·감응·원소 마법",   image: `${CL_IMG}/prymorist.jpg` },
+    { id: "rook",       ko: "룩",             en: "Rook",        cost: 16, family: "말라다르",    desc: "그림자·속임수",         image: `${CL_IMG}/rook.jpg` },
+    { id: "scavenger",  ko: "스캐빈저",       en: "Scavenger",   cost: 9,  family: "탐색",        desc: "수색·회수",             image: `${CL_IMG}/scavenger.jpg` },
     { id: "ranger",     ko: "레인저",         en: "Ranger",      cost: 9,  family: "원거리·야생", desc: "활·추적·야생",          image: `${CL_IMG}/ranger.jpg` },
-    { id: "marksman",   ko: "명사수",         en: "Marksman",    cost: 9,  family: "원거리",      desc: "정밀 사격",             image: `${CL_IMG}/marksman.jpg` },
-    { id: "rogue",      ko: "도적",           en: "Rogue",       cost: 8,  family: "탐색·기동",   desc: "잠긴 문·함정·기습",     image: `${CL_IMG}/rogue.jpg` },
+    { id: "marksman",   ko: "명사수",         en: "Marksman",    cost: 6,  family: "원거리",      desc: "정밀 사격",             image: `${CL_IMG}/marksman.jpg` },
+    { id: "rogue",      ko: "도적",           en: "Rogue",       cost: 5,  family: "탐색·기동",   desc: "잠긴 문·함정·기습",     image: `${CL_IMG}/rogue.jpg` },
     { id: "blacksmith", ko: "대장장이",       en: "Blacksmith",  cost: 9,  family: "장인",        desc: "무기·갑옷 제작",        image: `${CL_IMG}/blacksmith.jpg` },
-    { id: "guardian",   ko: "수호자",         en: "Guardian",    cost: 9,  family: "전사",        desc: "방어·보호",             image: `${CL_IMG}/guardian.jpg` },
-    { id: "assassin",   ko: "암살자",         en: "Assassin",    cost: 10, family: "탐색·기동",   desc: "은신·급소 공격",         image: `${CL_IMG}/assasson.jpg` },
-    { id: "paladin",    ko: "성기사",         en: "Paladin",     cost: 11, family: "전사·말라다르", desc: "맹세·성스러운 힘",    image: `${CL_IMG}/paladn.jpg` },
-    { id: "rambler",    ko: "방랑자",         en: "Rambler",     cost: 9,  family: "탐색",        desc: "여행·지리",             image: `${CL_IMG}/rambler.jpg` },
-    { id: "swindler",   ko: "사기꾼",         en: "Swindler",    cost: 9,  family: "탐색·기만",   desc: "속임수·협잡",           image: `${CL_IMG}/swindier.jpg` },
-    { id: "barbarian",  ko: "야만인",         en: "Barbarian",   cost: 9,  family: "전사",        desc: "광전사·격노",           image: `${CL_IMG}/barbarian.jpg` },
-    { id: "strategist", ko: "전략가",         en: "Strategist",  cost: 10, family: "지휘",        desc: "지휘·전술",             image: `${CL_IMG}/strategist.jpg` },
-    { id: "curator",    ko: "학예사",         en: "Curator",     cost: 11, family: "학자",        desc: "유물·지식",             image: `${CL_IMG}/curator.jpg` },
-    { id: "magus",      ko: "마구스",         en: "Magus",       cost: 12, family: "말라다르",    desc: "비전 마법",             image: `${CL_IMG}/magus.jpg` },
+    { id: "guardian",   ko: "수호자",         en: "Guardian",    cost: 7,  family: "전사",        desc: "방어·보호",             image: `${CL_IMG}/guardian.jpg` },
+    { id: "assassin",   ko: "암살자",         en: "Assassin",    cost: 13, family: "탐색·기동",   desc: "은신·급소 공격",         image: `${CL_IMG}/assasson.jpg` },
+    { id: "paladin",    ko: "성기사",         en: "Paladin",     cost: 12, family: "전사·말라다르", desc: "맹세·성스러운 힘",    image: `${CL_IMG}/paladn.jpg` },
+    { id: "rambler",    ko: "방랑자",         en: "Rambler",     cost: 11, family: "탐색",        desc: "여행·지리",             image: `${CL_IMG}/rambler.jpg` },
+    { id: "swindler",   ko: "사기꾼",         en: "Swindler",    cost: 11, family: "탐색·기만",   desc: "속임수·협잡",           image: `${CL_IMG}/swindier.jpg` },
+    { id: "barbarian",  ko: "야만인",         en: "Barbarian",   cost: 7,  family: "전사",        desc: "광전사·격노",           image: `${CL_IMG}/barbarian.jpg` },
+    { id: "strategist", ko: "전략가",         en: "Strategist",  cost: 20, family: "지휘",        desc: "지휘·전술",             image: `${CL_IMG}/strategist.jpg` },
+    { id: "curator",    ko: "학예사",         en: "Curator",     cost: 9,  family: "학자",        desc: "유물·지식",             image: `${CL_IMG}/curator.jpg` },
+    { id: "magus",      ko: "마구스",         en: "Magus",       cost: 14, family: "말라다르",    desc: "비전 마법",             image: `${CL_IMG}/magus.jpg` },
 ];
 
 // 일반 등급(Common) 장비 샘플. 실제 토큰 뒷면 숫자 기준으로 교체 필요.
