@@ -324,22 +324,34 @@ function StepParty({ mode, playerCount, budget, setBudget, party, setParty, spen
                             모험가 영입 ({4 - party.length}명 더 가능)
                         </span>
                     </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                         {CHARACTERS.filter(c => !party.find(m => m.charId === c.id)).map(c => (
                             <button
                                 key={c.id}
                                 onClick={() => addMember(c.id)}
-                                className="text-left rounded-lg bg-white/[0.02] ring-1 ring-white/10 hover:bg-white/[0.06] p-2.5"
+                                className="group text-left rounded-xl bg-white/[0.02] ring-1 ring-white/10 hover:bg-white/[0.06] hover:ring-rose-400/40 overflow-hidden transition"
                             >
-                                <div className="flex items-center justify-between gap-2 mb-1">
-                                    <span className="text-sm font-semibold text-white truncate">{c.ko}</span>
-                                    <span className="shrink-0 inline-flex items-center gap-0.5 text-[11px] font-bold text-amber-300 tabular-nums">
-                                        <Coins className="w-3 h-3" />{c.cost}
-                                    </span>
-                                </div>
-                                <div className="text-[10px] text-slate-500 truncate">
-                                    {c.race} · {c.note}
-                                    {c.recommended && <span className="ml-1 text-rose-300">★</span>}
+                                {c.image && (
+                                    <div className="aspect-[3/4] w-full overflow-hidden bg-slate-900">
+                                        <img
+                                            src={c.image}
+                                            alt={c.ko}
+                                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                            loading="lazy"
+                                        />
+                                    </div>
+                                )}
+                                <div className="p-2.5">
+                                    <div className="flex items-center justify-between gap-2 mb-1">
+                                        <span className="text-sm font-semibold text-white truncate">{c.ko}</span>
+                                        <span className="shrink-0 inline-flex items-center gap-0.5 text-[11px] font-bold text-amber-300 tabular-nums">
+                                            <Coins className="w-3 h-3" />{c.cost}
+                                        </span>
+                                    </div>
+                                    <div className="text-[10px] text-slate-500 truncate">
+                                        {c.race} · {c.note}
+                                        {c.recommended && <span className="ml-1 text-rose-300">★</span>}
+                                    </div>
                                 </div>
                             </button>
                         ))}
@@ -369,11 +381,22 @@ function PartyMemberCard({ idx, member, onRemove, onUpdate }) {
     return (
         <div className="rounded-2xl border border-rose-400/20 bg-white/[0.02] p-3 sm:p-4">
             <div className="flex items-start justify-between gap-3 mb-3">
-                <div className="min-w-0">
-                    <div className="text-[10px] font-mono text-rose-300/70 tracking-widest uppercase">모험가 {idx + 1}</div>
-                    <div className="text-base font-bold text-white">{char?.ko}</div>
-                    <div className="text-[11px] text-slate-500">
-                        {char?.race} · {char?.en} · <span className="text-amber-300 font-semibold">{char?.cost} 길더</span>
+                <div className="flex items-start gap-3 min-w-0">
+                    {char?.image && (
+                        <img
+                            src={char.image}
+                            alt={char.ko}
+                            className="shrink-0 w-14 h-18 rounded-lg object-cover ring-1 ring-rose-400/30"
+                            style={{ aspectRatio: "3/4", width: "3.5rem", height: "4.5rem" }}
+                            loading="lazy"
+                        />
+                    )}
+                    <div className="min-w-0">
+                        <div className="text-[10px] font-mono text-rose-300/70 tracking-widest uppercase">모험가 {idx + 1}</div>
+                        <div className="text-base font-bold text-white">{char?.ko}</div>
+                        <div className="text-[11px] text-slate-500">
+                            {char?.race} · {char?.en} · <span className="text-amber-300 font-semibold">{char?.cost} 길더</span>
+                        </div>
                     </div>
                 </div>
                 <button
@@ -389,7 +412,15 @@ function PartyMemberCard({ idx, member, onRemove, onUpdate }) {
             <div className="mb-3">
                 <div className="mb-1.5 text-[10px] uppercase tracking-widest text-rose-300/70">직업</div>
                 {cls ? (
-                    <div className="inline-flex items-center gap-2 rounded-lg bg-rose-500/10 ring-1 ring-rose-400/30 px-3 py-1.5">
+                    <div className="inline-flex items-center gap-2 rounded-lg bg-rose-500/10 ring-1 ring-rose-400/30 px-2 py-1.5 pr-3">
+                        {cls.image && (
+                            <img
+                                src={cls.image}
+                                alt={cls.ko}
+                                className="w-10 h-10 rounded object-cover ring-1 ring-rose-400/30"
+                                loading="lazy"
+                            />
+                        )}
                         <Swords className="w-3.5 h-3.5 text-rose-200" />
                         <span className="text-sm font-semibold text-white">{cls.ko}</span>
                         <span className="text-[11px] text-slate-400">· {cls.family}</span>
@@ -403,14 +434,28 @@ function PartyMemberCard({ idx, member, onRemove, onUpdate }) {
                         </button>
                     </div>
                 ) : (
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2">
                         {CLASSES.map(c => (
                             <button
                                 key={c.id}
                                 onClick={() => onUpdate({ classId: c.id })}
-                                className="rounded-lg bg-white/[0.04] px-2.5 py-1.5 text-xs text-slate-200 ring-1 ring-white/10 hover:bg-white/[0.08]"
+                                className="group text-left rounded-lg bg-white/[0.04] ring-1 ring-white/10 hover:bg-white/[0.08] hover:ring-rose-400/40 overflow-hidden transition"
+                                title={`${c.ko} · ${c.desc}`}
                             >
-                                {c.ko} <span className="text-amber-300">({c.cost})</span>
+                                {c.image && (
+                                    <div className="aspect-square w-full overflow-hidden bg-slate-900">
+                                        <img
+                                            src={c.image}
+                                            alt={c.ko}
+                                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                            loading="lazy"
+                                        />
+                                    </div>
+                                )}
+                                <div className="px-1.5 py-1 flex items-center justify-between gap-1">
+                                    <span className="text-[11px] font-semibold text-slate-200 truncate">{c.ko}</span>
+                                    <span className="text-[10px] text-amber-300 tabular-nums shrink-0">{c.cost}</span>
+                                </div>
                             </button>
                         ))}
                     </div>

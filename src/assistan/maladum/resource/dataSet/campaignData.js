@@ -1,32 +1,46 @@
 // 임시 데이터 — 실제 가격은 캐릭터 보드 / 직업 보드 / 토큰 뒷면 확인 필요
 // 룰북 1부(모험가 고유명사), 5부(직업), 7.1 클래스 개요 참조
 
+const CHA_IMG = "/maladum/cards/cha";
+const CL_IMG  = "/maladum/cards/cl";
+
 export const CHARACTERS = [
-    { id: "callan",   ko: "칼란 헤이우드",   en: "Callan Haywood",   race: "인간",   cost: 18, recommended: true,  note: "근접 전투·방어" },
-    { id: "greet",    ko: "그리트",          en: "Greet",            race: "그로블러", cost: 16, recommended: true,  note: "잠입·수색·지원" },
-    { id: "moranna",  ko: "모라나",          en: "Moranna",          race: "인간",   cost: 20, recommended: true,  note: "말라다르 마법형" },
-    { id: "syrio",    ko: "시리오 펠룬",     en: "Syrio Fel'run",    race: "엘드",   cost: 18, recommended: true,  note: "명사수·정찰" },
-    { id: "beren",    ko: "베렌 테미스",     en: "Beren Themis",     race: "인간",   cost: 22, note: "노련한 원로 마법사" },
-    { id: "nerinda",  ko: "네린다 파샤",     en: "Nerinda Pasha",    race: "인간",   cost: 20, note: "암살·기동" },
-    { id: "grogmar",  ko: "회색의 그로그마르", en: "Grogmar of the Grey", race: "오르멘", cost: 22, note: "전선 돌파 전사" },
-    { id: "ariah",    ko: "아리아",          en: "Ariah",            race: "인간",   cost: 18, note: "원거리 전문", expansion: "에일과 모험" },
-    { id: "artain",   ko: "아르테인",        en: "Artain",           race: "인간",   cost: 19, note: "치유·오라 지원", expansion: "에일과 모험" },
-    { id: "brahm",    ko: "브람",            en: "Brahm",            race: "인간",   cost: 17, note: "노련한 전투 감각", expansion: "에일과 모험" },
-    { id: "emmerik",  ko: "에메릭",          en: "Emmerik",          race: "인간",   cost: 21, note: "마법·학식", expansion: "에일과 모험" },
-    { id: "galen",    ko: "갈렌",            en: "Galen",            race: "엘드",   cost: 19, note: "기동·사격", expansion: "에일과 모험" },
-    { id: "hendley",  ko: "헨들리",          en: "Hendley",          race: "드웰라", cost: 19, note: "양손 곤봉 전사", expansion: "에일과 모험" },
-    { id: "kriga",    ko: "크리가",          en: "Kriga",            race: "인간",   cost: 20, note: "근접 강타 여전사", expansion: "에일과 모험" },
-    { id: "unger",    ko: "웅거",            en: "Unger",            race: "트레가", cost: 23, note: "거구 전선 압도", expansion: "에일과 모험" },
+    { id: "callan",   ko: "칼란 헤이우드",   en: "Callan Haywood",   race: "인간",   cost: 18, recommended: true,  note: "근접 전투·방어",       image: `${CHA_IMG}/callan.jpg` },
+    { id: "greet",    ko: "그리트",          en: "Greet",            race: "그로블러", cost: 16, recommended: true,  note: "잠입·수색·지원",       image: `${CHA_IMG}/greet.jpg` },
+    { id: "moranna",  ko: "모라나",          en: "Moranna",          race: "인간",   cost: 20, recommended: true,  note: "말라다르 마법형",       image: `${CHA_IMG}/moranna.jpg` },
+    { id: "syrio",    ko: "시리오 펠룬",     en: "Syrio Fel'run",    race: "엘드",   cost: 18, recommended: true,  note: "명사수·정찰",           image: `${CHA_IMG}/syrio.jpg` },
+    { id: "beren",    ko: "베렌 테미스",     en: "Beren Themis",     race: "인간",   cost: 22, note: "노련한 원로 마법사",   image: `${CHA_IMG}/beren.jpg` },
+    { id: "nerinda",  ko: "네린다 파샤",     en: "Nerinda Pasha",    race: "인간",   cost: 20, note: "암살·기동",             image: `${CHA_IMG}/nerinda.jpg` },
+    { id: "grogmar",  ko: "회색의 그로그마르", en: "Grogmar of the Grey", race: "오르멘", cost: 22, note: "전선 돌파 전사",   image: `${CHA_IMG}/grogmar.jpg` },
+    { id: "ariah",    ko: "아리아",          en: "Ariah",            race: "인간",   cost: 18, note: "원거리 전문",           expansion: "에일과 모험", image: `${CHA_IMG}/ariah.jpg` },
+    { id: "artain",   ko: "아르테인",        en: "Artain",           race: "인간",   cost: 19, note: "치유·오라 지원",        expansion: "에일과 모험", image: `${CHA_IMG}/artain.jpg` },
+    { id: "brahm",    ko: "브람",            en: "Brahm",            race: "인간",   cost: 17, note: "노련한 전투 감각",      expansion: "에일과 모험", image: `${CHA_IMG}/brahm.jpg` },
+    { id: "emmerik",  ko: "에메릭",          en: "Emmerik",          race: "인간",   cost: 21, note: "마법·학식",             expansion: "에일과 모험", image: `${CHA_IMG}/emmerik.jpg` },
+    { id: "galen",    ko: "갈렌",            en: "Galen",            race: "엘드",   cost: 19, note: "기동·사격",             expansion: "에일과 모험", image: `${CHA_IMG}/galen.jpg` },
+    { id: "hendley",  ko: "헨들리",          en: "Hendley",          race: "드웰라", cost: 19, note: "양손 곤봉 전사",        expansion: "에일과 모험", image: `${CHA_IMG}/hendley.jpg` },
+    { id: "kriga",    ko: "크리가",          en: "Kriga",            race: "인간",   cost: 20, note: "근접 강타 여전사",      expansion: "에일과 모험", image: `${CHA_IMG}/kriga.jpg` },
+    { id: "unger",    ko: "웅거",            en: "Unger",            race: "트레가", cost: 23, note: "거구 전선 압도",        expansion: "에일과 모험", image: `${CHA_IMG}/unger.jpg` },
 ];
 
+// 실제 보유 보드 17개 (classBoards.json 번호 순)
 export const CLASSES = [
-    { id: "sellsword",  ko: "용병",           en: "Sellsword",   cost: 8,  family: "전사",       desc: "근접·방패 방어" },
-    { id: "rogue",      ko: "도적",           en: "Rogue",       cost: 8,  family: "탐색·기동", desc: "잠긴 문·함정·기습" },
-    { id: "ranger",     ko: "레인저",         en: "Ranger",      cost: 9,  family: "원거리·야생", desc: "활·추적·야생" },
-    { id: "brawler",    ko: "브롤러",         en: "Brawler",     cost: 8,  family: "근접·제압", desc: "맨손·둔기·밀치기" },
-    { id: "prymorist",  ko: "프라이모리스트", en: "Prymorist",   cost: 12, family: "말라다르", desc: "내재·감응·원소 마법" },
-    { id: "firebrand",  ko: "파이어브랜드",   en: "Firebrand",   cost: 11, family: "말라다르", desc: "화염·근접 마법 결합" },
-    { id: "mentor",     ko: "멘토",           en: "Mentor",      cost: 12, family: "지원·말라다르", desc: "치유·보호·정화" },
+    { id: "eudaemon",   ko: "유다이몬",       en: "Eudaemon",    cost: 11, family: "말라다르",    desc: "축복·치유",             image: `${CL_IMG}/eudaemon.jpg` },
+    { id: "prymorist",  ko: "프라이모리스트", en: "Prymorist",   cost: 12, family: "말라다르",    desc: "내재·감응·원소 마법",   image: `${CL_IMG}/prymorist.jpg` },
+    { id: "rook",       ko: "룩",             en: "Rook",        cost: 8,  family: "탐색·기동",   desc: "그림자·속임수",         image: `${CL_IMG}/rook.jpg` },
+    { id: "scavenger",  ko: "스캐빈저",       en: "Scavenger",   cost: 8,  family: "탐색",        desc: "수색·회수",             image: `${CL_IMG}/scavenger.jpg` },
+    { id: "ranger",     ko: "레인저",         en: "Ranger",      cost: 9,  family: "원거리·야생", desc: "활·추적·야생",          image: `${CL_IMG}/ranger.jpg` },
+    { id: "marksman",   ko: "명사수",         en: "Marksman",    cost: 9,  family: "원거리",      desc: "정밀 사격",             image: `${CL_IMG}/marksman.jpg` },
+    { id: "rogue",      ko: "도적",           en: "Rogue",       cost: 8,  family: "탐색·기동",   desc: "잠긴 문·함정·기습",     image: `${CL_IMG}/rogue.jpg` },
+    { id: "blacksmith", ko: "대장장이",       en: "Blacksmith",  cost: 9,  family: "장인",        desc: "무기·갑옷 제작",        image: `${CL_IMG}/blacksmith.jpg` },
+    { id: "guardian",   ko: "수호자",         en: "Guardian",    cost: 9,  family: "전사",        desc: "방어·보호",             image: `${CL_IMG}/guardian.jpg` },
+    { id: "assassin",   ko: "암살자",         en: "Assassin",    cost: 10, family: "탐색·기동",   desc: "은신·급소 공격",         image: `${CL_IMG}/assasson.jpg` },
+    { id: "paladin",    ko: "성기사",         en: "Paladin",     cost: 11, family: "전사·말라다르", desc: "맹세·성스러운 힘",    image: `${CL_IMG}/paladn.jpg` },
+    { id: "rambler",    ko: "방랑자",         en: "Rambler",     cost: 9,  family: "탐색",        desc: "여행·지리",             image: `${CL_IMG}/rambler.jpg` },
+    { id: "swindler",   ko: "사기꾼",         en: "Swindler",    cost: 9,  family: "탐색·기만",   desc: "속임수·협잡",           image: `${CL_IMG}/swindier.jpg` },
+    { id: "barbarian",  ko: "야만인",         en: "Barbarian",   cost: 9,  family: "전사",        desc: "광전사·격노",           image: `${CL_IMG}/barbarian.jpg` },
+    { id: "strategist", ko: "전략가",         en: "Strategist",  cost: 10, family: "지휘",        desc: "지휘·전술",             image: `${CL_IMG}/strategist.jpg` },
+    { id: "curator",    ko: "학예사",         en: "Curator",     cost: 11, family: "학자",        desc: "유물·지식",             image: `${CL_IMG}/curator.jpg` },
+    { id: "magus",      ko: "마구스",         en: "Magus",       cost: 12, family: "말라다르",    desc: "비전 마법",             image: `${CL_IMG}/magus.jpg` },
 ];
 
 // 일반 등급(Common) 장비 샘플. 실제 토큰 뒷면 숫자 기준으로 교체 필요.
