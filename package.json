@@ -1,6 +1,6 @@
 {
   "name": "imperium_assistant",
-  "version": "0.29.1",
+  "version": "0.30.0",
   "private": true,
   "dependencies": {
     "@3d-dice/dice-box": "^1.1.4",

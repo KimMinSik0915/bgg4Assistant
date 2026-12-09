@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
     Swords, Zap, ChevronLeft, ChevronRight, Users, Coins,
     Check, Package, ScrollText, UserCircle, Plus, Minus, X,
+    Map, Target, BookOpen,
 } from "lucide-react";
 import { CHARACTERS, CLASSES, SCENARIOS, CAMPAIGNS } from "../resource/dataSet/campaignData";
 import { SCENARIO_DETAILS } from "../resource/dataSet/scenarioDetails";
@@ -641,8 +642,17 @@ function FilterChip({ active, onClick, children }) {
 }
 
 // ---------- Step 4: 메인 (시나리오 뷰어) ----------
+const PLAY_TABS = [
+    { id: "map",       label: "지도 · 이벤트 카드 · 수색 배분", icon: Map },
+    { id: "objective", label: "주 목표 · 특수규칙",             icon: Target },
+    { id: "log",       label: "캠페인 일지",                   icon: BookOpen },
+    { id: "party",     label: "파티원 목록",                   icon: Users },
+];
+
 function StepMain({ mode, party, budget, spent, remaining, scenario, setScenario, campaignLog, setCampaignLog }) {
     const [outcome, setOutcome] = useState(null); // "success" | "failure" | null
+    const [playTab, setPlayTab] = useState("map");
+    const [imgModalOpen, setImgModalOpen] = useState(false);
     const sc = SCENARIOS.find(s => s.id === scenario);
     const camp = CAMPAIGNS.find(c => c.id === sc?.campaign);
     const detail = SCENARIO_DETAILS[scenario];
@@ -681,14 +691,70 @@ function StepMain({ mode, party, budget, spent, remaining, scenario, setScenario
                 </div>
             </div>
 
-            {/* 시나리오 상세 */}
+            {/* 탭 네비게이션 */}
             {detail ? (
-                <ScenarioView
-                    detail={detail}
-                    outcome={outcome}
-                    onOutcome={setOutcome}
-                    onAdvance={advanceTo}
-                />
+                <>
+                    <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-1.5 flex flex-wrap gap-1">
+                        {PLAY_TABS.filter(t => t.id !== "log" || mode === "campaign").map(t => {
+                            const Icon = t.icon;
+                            const active = playTab === t.id;
+                            return (
+                                <button
+                                    key={t.id}
+                                    type="button"
+                                    onClick={() => setPlayTab(t.id)}
+                                    className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-[12px] font-semibold transition-all ${
+                                        active
+                                            ? "bg-gradient-to-r from-rose-500/30 to-fuchsia-500/20 text-rose-100 ring-1 ring-rose-400/40 shadow-sm"
+                                            : "text-slate-400 hover:text-rose-200 hover:bg-white/[0.05]"
+                                    }`}
+                                >
+                                    <Icon className="w-3.5 h-3.5" />
+                                    <span>{t.label}</span>
+                                </button>
+                            );
+                        })}
+                    </div>
+
+                    {/* 탭 콘텐츠 */}
+                    {playTab === "map" && (
+                        <ScenarioMapTab detail={detail} onOpenModal={() => setImgModalOpen(true)} />
+                    )}
+                    {playTab === "objective" && (
+                        <ScenarioObjectiveTab
+                            detail={detail}
+                            outcome={outcome}
+                            onOutcome={setOutcome}
+                            onAdvance={advanceTo}
+                        />
+                    )}
+                    {playTab === "log" && mode === "campaign" && (
+                        <CampaignLogTracker state={campaignLog} setState={setCampaignLog} />
+                    )}
+                    {playTab === "party" && <PartyRosterTab party={party} />}
+
+                    {/* 지도 크게 보기 모달 */}
+                    {imgModalOpen && detail.mapImage && (
+                        <div
+                            role="dialog"
+                            aria-modal="true"
+                            onClick={() => setImgModalOpen(false)}
+                            className="fixed inset-0 z-[60] flex items-center justify-center overflow-auto bg-black/90 p-4 backdrop-blur-sm"
+                        >
+                            <div onClick={e => e.stopPropagation()} className="relative max-w-6xl w-full">
+                                <button
+                                    type="button"
+                                    onClick={() => setImgModalOpen(false)}
+                                    aria-label="닫기"
+                                    className="absolute right-2 top-2 z-10 rounded-full bg-black/60 p-2 text-white hover:bg-black/80"
+                                >
+                                    <X className="w-5 h-5" />
+                                </button>
+                                <img src={detail.mapImage} alt={`${detail.ko} 지도 (확대)`} className="w-full rounded-lg" />
+                            </div>
+                        </div>
+                    )}
+                </>
             ) : (
                 <div className="rounded-2xl border border-white/10 bg-white/[0.02] px-6 py-8 text-center text-sm text-slate-400">
                     <p className="mb-3">선택된 시나리오의 상세 데이터가 아직 없습니다 (<code className="text-rose-300">{scenario}</code>).</p>
@@ -701,44 +767,14 @@ function StepMain({ mode, party, budget, spent, remaining, scenario, setScenario
                     </button>
                 </div>
             )}
-
-            {/* 캠페인 일지 (캠페인 모드 전용) */}
-            {mode === "campaign" && (
-                <CampaignLogTracker state={campaignLog} setState={setCampaignLog} />
-            )}
-
-            {/* 파티 명단 */}
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
-                <h3 className="text-sm font-semibold text-rose-200 mb-2 flex items-center gap-1.5">
-                    <Users className="w-4 h-4" /> 파티 명단
-                </h3>
-                <ul className="flex flex-col gap-1.5">
-                    {party.map((m, i) => {
-                        const c = CHARACTERS.find(x => x.id === m.charId);
-                        const cl = CLASSES.find(x => x.id === m.classId);
-                        return (
-                            <li key={i} className="flex items-center justify-between gap-2 text-sm">
-                                <span className="text-white">
-                                    <span className="text-[10px] font-mono text-slate-500 mr-1.5">#{i + 1}</span>
-                                    {c?.ko}
-                                    <span className="text-slate-500"> · </span>
-                                    <span className="text-rose-200">{cl?.ko || "직업 미선택"}</span>
-                                </span>
-                                <span className="text-[11px] text-slate-500">장비 지출 {(m.items || []).reduce((s, it) => s + (it.cost || 0), 0)}길더</span>
-                            </li>
-                        );
-                    })}
-                </ul>
-            </div>
         </div>
     );
 }
 
-function ScenarioView({ detail, outcome, onOutcome, onAdvance }) {
-    const [imgModalOpen, setImgModalOpen] = useState(false);
+// ---------- Play 탭: 지도 ----------
+function ScenarioMapTab({ detail, onOpenModal }) {
     return (
         <div className="flex flex-col gap-4">
-            {/* 개요 */}
             <section className="rounded-2xl border border-rose-400/20 bg-gradient-to-br from-rose-500/10 to-fuchsia-500/5 p-4 sm:p-5">
                 <div className="flex items-center gap-2 mb-2">
                     <span className="inline-flex items-center rounded-full bg-rose-500/25 px-2 py-0.5 text-[10px] font-bold text-rose-100 ring-1 ring-rose-400/40 tracking-wider uppercase">
@@ -757,7 +793,6 @@ function ScenarioView({ detail, outcome, onOutcome, onAdvance }) {
                 </p>
             </section>
 
-            {/* 지도 (+ 이벤트카드 + 수색배분) */}
             {detail.mapImage && (
                 <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-3">
                     <div className="mb-2 flex items-center justify-between">
@@ -766,13 +801,13 @@ function ScenarioView({ detail, outcome, onOutcome, onAdvance }) {
                         </h3>
                         <button
                             type="button"
-                            onClick={() => setImgModalOpen(true)}
+                            onClick={onOpenModal}
                             className="text-[11px] text-slate-400 hover:text-rose-300"
                         >
                             크게 보기
                         </button>
                     </div>
-                    <button type="button" onClick={() => setImgModalOpen(true)} className="w-full">
+                    <button type="button" onClick={onOpenModal} className="w-full">
                         <img
                             src={detail.mapImage}
                             alt={`${detail.ko} 지도`}
@@ -782,8 +817,14 @@ function ScenarioView({ detail, outcome, onOutcome, onAdvance }) {
                     </button>
                 </section>
             )}
+        </div>
+    );
+}
 
-            {/* 목표 */}
+// ---------- Play 탭: 주 목표 · 특수규칙 ----------
+function ScenarioObjectiveTab({ detail, outcome, onOutcome, onAdvance }) {
+    return (
+        <div className="flex flex-col gap-4">
             <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
                 <h3 className="text-xs font-semibold tracking-widest uppercase text-blue-300/80 mb-2">
                     주 목표 (Primary Objective)
@@ -826,7 +867,6 @@ function ScenarioView({ detail, outcome, onOutcome, onAdvance }) {
                 )}
             </section>
 
-            {/* 결과 선택 */}
             <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
                 <h3 className="text-xs font-semibold tracking-widest uppercase text-rose-300/80 mb-3">
                     게임 결과
@@ -892,29 +932,79 @@ function ScenarioView({ detail, outcome, onOutcome, onAdvance }) {
                     </div>
                 )}
             </section>
-
-            {/* 지도 크게 보기 모달 */}
-            {imgModalOpen && (
-                <div
-                    role="dialog"
-                    aria-modal="true"
-                    onClick={() => setImgModalOpen(false)}
-                    className="fixed inset-0 z-[60] flex items-center justify-center overflow-auto bg-black/90 p-4 backdrop-blur-sm"
-                >
-                    <div onClick={e => e.stopPropagation()} className="relative max-w-6xl w-full">
-                        <button
-                            type="button"
-                            onClick={() => setImgModalOpen(false)}
-                            aria-label="닫기"
-                            className="absolute right-2 top-2 z-10 rounded-full bg-black/60 p-2 text-white hover:bg-black/80"
-                        >
-                            <X className="w-5 h-5" />
-                        </button>
-                        <img src={detail.mapImage} alt={`${detail.ko} 지도 (확대)`} className="w-full rounded-lg" />
-                    </div>
-                </div>
-            )}
         </div>
     );
 }
 
+// ---------- Play 탭: 파티원 목록 ----------
+function PartyRosterTab({ party }) {
+    if (party.length === 0) {
+        return (
+            <div className="rounded-2xl border border-dashed border-white/10 bg-white/[0.02] px-6 py-8 text-center">
+                <UserCircle className="w-10 h-10 text-slate-600 mx-auto mb-2" />
+                <p className="text-sm text-slate-400">파티가 비어 있습니다.</p>
+            </div>
+        );
+    }
+    return (
+        <div className="flex flex-col gap-3">
+            {party.map((m, i) => {
+                const c = CHARACTERS.find(x => x.id === m.charId);
+                const cl = CLASSES.find(x => x.id === m.classId);
+                const itemsTotal = (m.items || []).reduce((s, it) => s + (it.cost || 0), 0);
+                return (
+                    <div key={i} className="rounded-2xl border border-rose-400/20 bg-white/[0.02] p-3 sm:p-4">
+                        <div className="flex items-start gap-3 mb-3">
+                            {c?.image && (
+                                <img
+                                    src={c.image}
+                                    alt={c.ko}
+                                    className="shrink-0 rounded-lg object-cover ring-1 ring-rose-400/30"
+                                    style={{ width: "6rem", height: "4.5rem" }}
+                                    loading="lazy"
+                                />
+                            )}
+                            <div className="min-w-0 flex-1">
+                                <div className="text-[10px] font-mono text-rose-300/70 tracking-widest uppercase">모험가 {i + 1}</div>
+                                <div className="text-base font-bold text-white">{c?.ko || "—"}</div>
+                                <div className="text-[11px] text-slate-500">
+                                    {c?.race} · {c?.en} · <span className="text-amber-300 font-semibold">{c?.cost}길더</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        {cl ? (
+                            <div className="flex items-center gap-2 rounded-lg bg-rose-500/10 ring-1 ring-rose-400/30 p-2">
+                                {cl.image && (
+                                    <img
+                                        src={cl.image}
+                                        alt={cl.ko}
+                                        className="rounded object-cover ring-1 ring-rose-400/30"
+                                        style={{ width: "7rem", height: "2.1rem" }}
+                                        loading="lazy"
+                                    />
+                                )}
+                                <Swords className="w-3.5 h-3.5 text-rose-200" />
+                                <span className="text-sm font-semibold text-white">{cl.ko}</span>
+                                <span className="text-[11px] text-slate-400">· {cl.family}</span>
+                                <span className="ml-auto text-[11px] font-semibold text-amber-300 tabular-nums">{cl.cost}길더</span>
+                            </div>
+                        ) : (
+                            <div className="rounded-lg bg-slate-500/10 ring-1 ring-slate-500/20 px-3 py-2 text-[12px] text-slate-400">
+                                직업 미선택
+                            </div>
+                        )}
+
+                        <div className="mt-2 flex items-center justify-between gap-2 text-[11px] text-slate-400 px-1">
+                            <span className="flex items-center gap-1.5">
+                                <Package className="w-3 h-3 text-amber-300" />
+                                장비 {(m.items || []).length}건
+                            </span>
+                            <span className="text-amber-300 font-semibold tabular-nums">{itemsTotal}길더</span>
+                        </div>
+                    </div>
+                );
+            })}
+        </div>
+    );
+}
